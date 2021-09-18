@@ -20,6 +20,12 @@ public typealias Magnitude = Double.Magnitude
 
 ## Initializers
 
+### `init(_:units:)`
+
+``` swift
+public init(_ value: Double, units: TemperatureUnit = Self.defaultUnits) 
+```
+
 ### `init(integerLiteral:)`
 
 ``` swift
@@ -39,6 +45,24 @@ public init?<T>(exactly source: T) where T: BinaryInteger
 ```
 
 ## Properties
+
+### `defaultUnits`
+
+``` swift
+public static var defaultUnits: TemperatureUnit = .fahrenheit
+```
+
+### `rawValue`
+
+``` swift
+public private(set) var rawValue: Double
+```
+
+### `units`
+
+``` swift
+public private(set) var units: TemperatureUnit
+```
 
 ### `celsius`
 

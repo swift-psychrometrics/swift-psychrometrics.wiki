@@ -14,7 +14,15 @@ let humidity = 50%
 
 ## Inheritance
 
-`Equatable`
+`AdditiveArithmetic`, `Comparable`, `Equatable`, `ExpressibleByFloatLiteral`, `ExpressibleByIntegerLiteral`, `Numeric`
+
+## Nested Type Aliases
+
+### `Magnitude`
+
+``` swift
+public typealias Magnitude = Double.Magnitude
+```
 
 ## Initializers
 
@@ -23,12 +31,30 @@ let humidity = 50%
 Create a new `RelativeHumidity` with the given value.
 
 ``` swift
-public init(_ rawValue: Percentage) 
+public init(_ value: Double) 
 ```
 
 #### Parameters
 
-  - rawValue: The percentage.
+  - value: The percentage.
+
+### `init(integerLiteral:)`
+
+``` swift
+public init(integerLiteral value: Int) 
+```
+
+### `init(floatLiteral:)`
+
+``` swift
+public init(floatLiteral value: Double) 
+```
+
+### `init?(exactly:)`
+
+``` swift
+public init?<T>(exactly source: T) where T: BinaryInteger 
+```
 
 ### `init(temperature:dewPoint:)`
 
@@ -50,7 +76,7 @@ public init(temperature: Temperature, dewPoint: Temperature)
 The relative humidity value.
 
 ``` swift
-public var rawValue: Double 
+public var rawValue: Double
 ```
 
 ### `fraction`
@@ -59,4 +85,48 @@ The relative humidity as a decimal.
 
 ``` swift
 public var fraction: Double 
+```
+
+### `zero`
+
+``` swift
+public static var zero: RelativeHumidity 
+```
+
+### `magnitude`
+
+``` swift
+public var magnitude: Double.Magnitude 
+```
+
+## Operators
+
+### `-`
+
+``` swift
+public static func - (lhs: RelativeHumidity, rhs: RelativeHumidity) -> RelativeHumidity 
+```
+
+### `+`
+
+``` swift
+public static func + (lhs: RelativeHumidity, rhs: RelativeHumidity) -> RelativeHumidity 
+```
+
+### `<`
+
+``` swift
+public static func < (lhs: RelativeHumidity, rhs: RelativeHumidity) -> Bool 
+```
+
+### `*`
+
+``` swift
+public static func * (lhs: RelativeHumidity, rhs: RelativeHumidity) -> RelativeHumidity 
+```
+
+### `*=`
+
+``` swift
+public static func *= (lhs: inout RelativeHumidity, rhs: RelativeHumidity) 
 ```

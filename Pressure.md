@@ -3,14 +3,28 @@
 Represents / calculates pressure for different units.
 
 ``` swift
-public struct Pressure: Equatable 
+public struct Pressure: Hashable 
 ```
 
 ## Inheritance
 
-`Equatable`
+`AdditiveArithmetic`, `Comparable`, `Equatable`, `ExpressibleByFloatLiteral`, `ExpressibleByIntegerLiteral`, `Hashable`, `Numeric`
+
+## Nested Type Aliases
+
+### `Magnitude`
+
+``` swift
+public typealias Magnitude = Double.Magnitude
+```
 
 ## Initializers
+
+### `init(_:units:)`
+
+``` swift
+public init(_ value: Double = 0, units: PressureUnit = Self.defaultUnits) 
+```
 
 ### `init(altitude:)`
 
@@ -24,7 +38,43 @@ public init(altitude: Length)
 
   - altitude: The altitude to calculate the pressure.
 
+### `init(floatLiteral:)`
+
+``` swift
+public init(floatLiteral value: Double) 
+```
+
+### `init(integerLiteral:)`
+
+``` swift
+public init(integerLiteral value: Int) 
+```
+
+### `init?(exactly:)`
+
+``` swift
+public init?<T>(exactly source: T) where T: BinaryInteger 
+```
+
 ## Properties
+
+### `defaultUnits`
+
+``` swift
+public static var defaultUnits: PressureUnit = .psi
+```
+
+### `rawValue`
+
+``` swift
+public private(set) var rawValue: Double
+```
+
+### `units`
+
+``` swift
+public private(set) var units: PressureUnit
+```
 
 ### `atmosphere`
 
@@ -80,6 +130,12 @@ Access / calculate the pressure as torr.
 
 ``` swift
 public var torr: Double 
+```
+
+### `magnitude`
+
+``` swift
+public var magnitude: Double.Magnitude 
 ```
 
 ## Methods
@@ -179,3 +235,41 @@ public static func vaporPressure(at temperature: Temperature) -> Pressure
 #### Parameters
 
   - temperature: The temperature to calculate the vapor pressure of.
+
+## Operators
+
+### `==`
+
+``` swift
+public static func == (lhs: Pressure, rhs: Pressure) -> Bool 
+```
+
+### `<`
+
+``` swift
+public static func < (lhs: Pressure, rhs: Pressure) -> Bool 
+```
+
+### `-`
+
+``` swift
+public static func - (lhs: Pressure, rhs: Pressure) -> Pressure 
+```
+
+### `+`
+
+``` swift
+public static func + (lhs: Pressure, rhs: Pressure) -> Pressure 
+```
+
+### `*`
+
+``` swift
+public static func * (lhs: Pressure, rhs: Pressure) -> Pressure 
+```
+
+### `*=`
+
+``` swift
+public static func *= (lhs: inout Pressure, rhs: Pressure) 
+```

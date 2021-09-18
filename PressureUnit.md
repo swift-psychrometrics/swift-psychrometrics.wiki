@@ -62,12 +62,6 @@ case torr
 public var symbol: String 
 ```
 
-### `title`
-
-``` swift
-public var title: String 
-```
-
 ### `pressureKeyPath`
 
 ``` swift

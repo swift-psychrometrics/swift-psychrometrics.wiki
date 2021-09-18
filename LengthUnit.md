@@ -40,6 +40,16 @@ case inches = "in"
 
 ### `symbol`
 
+The symbol string for the unit of length.
+
 ``` swift
 public var symbol: String 
+```
+
+### `lengthKeyPath`
+
+The key-path on a `Length` for the units.
+
+``` swift
+public var lengthKeyPath: WritableKeyPath<Length, Double> 
 ```

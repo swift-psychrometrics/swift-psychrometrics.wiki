@@ -8,9 +8,41 @@ public struct GrainsOfMoisture: Equatable
 
 ## Inheritance
 
-`Equatable`
+`AdditiveArithmetic`, `Comparable`, `Equatable`, `ExpressibleByFloatLiteral`, `ExpressibleByIntegerLiteral`, `Numeric`
+
+## Nested Type Aliases
+
+### `Magnitude`
+
+``` swift
+public typealias Magnitude = Double.Magnitude
+```
 
 ## Initializers
+
+### `init(_:)`
+
+``` swift
+public init(_ value: Double) 
+```
+
+### `init(temperature:humidity:pressure:)`
+
+Create a new `GrainsOfMoisture` with the given temperature, humidity, and altitude.
+
+``` swift
+public init(
+    temperature: Temperature,
+    humidity: RelativeHumidity,
+    pressure: Pressure
+  ) 
+```
+
+#### Parameters
+
+  - temperature: The temperature of the air.
+  - humidity: The relative humidity of the air.
+  - pressure: The pressure of the air.
 
 ### `init(temperature:humidity:altitude:)`
 
@@ -30,38 +62,32 @@ public init(
   - humidity: The relative humidity of the air.
   - altitude: The altitude of the air.
 
+### `init(floatLiteral:)`
+
+``` swift
+public init(floatLiteral value: Double) 
+```
+
+### `init(integerLiteral:)`
+
+``` swift
+public init(integerLiteral value: Int) 
+```
+
+### `init?(exactly:)`
+
+``` swift
+public init?<T>(exactly source: T) where T: BinaryInteger 
+```
+
 ## Properties
-
-### `altitude`
-
-The altitude of the air.
-
-``` swift
-public var altitude: Length
-```
-
-### `temperature`
-
-The temperature of the air.
-
-``` swift
-public var temperature: Temperature
-```
-
-### `humidity`
-
-The relative humidity of the air.
-
-``` swift
-public var humidity: RelativeHumidity
-```
 
 ### `moleWeightWater`
 
 Constant for the mole weight of water.
 
 ``` swift
-public let moleWeightWater = 18.02
+public static let moleWeightWater = 18.02
 ```
 
 ### `moleWeightAir`
@@ -69,31 +95,7 @@ public let moleWeightWater = 18.02
 Constant for the mole weight of air.
 
 ``` swift
-public let moleWeightAir = 28.85
-```
-
-### `vaporPressure`
-
-The vapor pressure of the air.
-
-``` swift
-public var vaporPressure: Pressure 
-```
-
-### `ambientPressure`
-
-The ambient pressure of the air.
-
-``` swift
-public var ambientPressure: Pressure 
-```
-
-### `saturationHumidity`
-
-The saturation humidity of the air.
-
-``` swift
-public var saturationHumidity: Double 
+public static let moleWeightAir = 28.85
 ```
 
 ### `rawValue`
@@ -101,5 +103,52 @@ public var saturationHumidity: Double
 The calculated grains per pound of air.
 
 ``` swift
-public var rawValue: Double 
+public var rawValue: Double
+```
+
+### `magnitude`
+
+``` swift
+public var magnitude: Double.Magnitude 
+```
+
+## Methods
+
+### `saturationHumidity(vaporPressure:ambientPressure:)`
+
+``` swift
+public static func saturationHumidity(vaporPressure: Pressure, ambientPressure: Pressure)
+    -> Double
+```
+
+## Operators
+
+### `<`
+
+``` swift
+public static func < (lhs: GrainsOfMoisture, rhs: GrainsOfMoisture) -> Bool 
+```
+
+### `-`
+
+``` swift
+public static func - (lhs: GrainsOfMoisture, rhs: GrainsOfMoisture) -> GrainsOfMoisture 
+```
+
+### `+`
+
+``` swift
+public static func + (lhs: GrainsOfMoisture, rhs: GrainsOfMoisture) -> GrainsOfMoisture 
+```
+
+### `*`
+
+``` swift
+public static func * (lhs: GrainsOfMoisture, rhs: GrainsOfMoisture) -> GrainsOfMoisture 
+```
+
+### `*=`
+
+``` swift
+public static func *= (lhs: inout GrainsOfMoisture, rhs: GrainsOfMoisture) 
 ```

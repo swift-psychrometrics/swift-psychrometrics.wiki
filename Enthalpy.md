@@ -3,12 +3,20 @@
 Represents / calculates the enthalpy of moist air.
 
 ``` swift
-public struct Enthalpy: Equatable 
+public struct Enthalpy 
 ```
 
 ## Inheritance
 
-`Equatable`
+`AdditiveArithmetic`, `Comparable`, `Equatable`, `ExpressibleByFloatLiteral`, `ExpressibleByIntegerLiteral`, `Numeric`
+
+## Nested Type Aliases
+
+### `Magnitude`
+
+``` swift
+public typealias Magnitude = Double.Magnitude
+```
 
 ## Initializers
 
@@ -48,47 +56,31 @@ public init(
   - humidity: The relative humidity of the air.
   - altitude: The altitude of the air.
 
+### `init(_:)`
+
+``` swift
+public init(_ value: Double) 
+```
+
+### `init(integerLiteral:)`
+
+``` swift
+public init(integerLiteral value: Int) 
+```
+
+### `init(floatLiteral:)`
+
+``` swift
+public init(floatLiteral value: Double) 
+```
+
+### `init?(exactly:)`
+
+``` swift
+public init?<T>(exactly source: T) where T: BinaryInteger 
+```
+
 ## Properties
-
-### `humidity`
-
-The relative humidity of the air.
-
-``` swift
-public var humidity: RelativeHumidity
-```
-
-### `pressure`
-
-The pressure of the air.
-
-``` swift
-public var pressure: Pressure
-```
-
-### `temperature`
-
-The temperature of the air.
-
-``` swift
-public var temperature: Temperature
-```
-
-### `partialPressure`
-
-The partial vapor pressure of the air, based on the temperature and humidity.
-
-``` swift
-public var partialPressure: Double 
-```
-
-### `humidityRatio`
-
-The humidity ratio of the air.
-
-``` swift
-public var humidityRatio: Double 
-```
 
 ### `rawValue`
 
@@ -96,4 +88,65 @@ The calculated enthalpy of the air.
 
 ``` swift
 public var rawValue: Double 
+```
+
+### `magnitude`
+
+``` swift
+public var magnitude: Double.Magnitude 
+```
+
+## Methods
+
+### `partialPressure(for:at:)`
+
+``` swift
+public static func partialPressure(for temperature: Temperature, at humidity: RelativeHumidity)
+    -> Double
+```
+
+### `humidityRatio(for:with:)`
+
+The humidity ratio of the air.
+
+``` swift
+public static func humidityRatio(for pressure: Pressure, with partialPressure: Double) -> Double 
+```
+
+## Operators
+
+### `==`
+
+``` swift
+public static func == (lhs: Enthalpy, rhs: Enthalpy) -> Bool 
+```
+
+### `<`
+
+``` swift
+public static func < (lhs: Enthalpy, rhs: Enthalpy) -> Bool 
+```
+
+### `-`
+
+``` swift
+public static func - (lhs: Enthalpy, rhs: Enthalpy) -> Enthalpy 
+```
+
+### `+`
+
+``` swift
+public static func + (lhs: Enthalpy, rhs: Enthalpy) -> Enthalpy 
+```
+
+### `*`
+
+``` swift
+public static func * (lhs: Enthalpy, rhs: Enthalpy) -> Enthalpy 
+```
+
+### `*=`
+
+``` swift
+public static func *= (lhs: inout Enthalpy, rhs: Enthalpy) 
 ```

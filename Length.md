@@ -3,19 +3,30 @@
 Represents a unit of length in both SI and IP units.
 
 ``` swift
-public struct Length: Equatable 
+public struct Length: Equatable, Hashable 
 ```
 
 ## Inheritance
 
-`Equatable`, `ExpressibleByFloatLiteral`, `ExpressibleByIntegerLiteral`
+`AdditiveArithmetic`, `Comparable`, `Equatable`, `ExpressibleByFloatLiteral`, `ExpressibleByIntegerLiteral`, `Hashable`, `Numeric`
+
+## Nested Type Aliases
+
+### `Magnitude`
+
+``` swift
+public typealias Magnitude = Double.Magnitude
+```
 
 ## Initializers
 
 ### `init(_:units:)`
 
 ``` swift
-public init(_ value: Double, units: LengthUnit = .feet) 
+public init(
+    _ value: Double = 0,
+    units: LengthUnit = Self.defaultUnits
+  ) 
 ```
 
 ### `init(floatLiteral:)`
@@ -28,6 +39,12 @@ public init(floatLiteral value: Double)
 
 ``` swift
 public init(integerLiteral value: Int) 
+```
+
+### `init?(exactly:)`
+
+``` swift
+public init?<T>(exactly source: T) where T: BinaryInteger 
 ```
 
 ## Properties
@@ -43,13 +60,13 @@ public static var defaultUnits: LengthUnit = .feet
 ### `rawValue`
 
 ``` swift
-public var rawValue: Double = 0
+public private(set) var rawValue: Double
 ```
 
 ### `units`
 
 ``` swift
-public var units: LengthUnit = .feet
+public private(set) var units: LengthUnit
 ```
 
 ### `centimeters`
@@ -88,6 +105,12 @@ public var meters: Double
 
 ``` swift
 public static var seaLevel: Self 
+```
+
+### `magnitude`
+
+``` swift
+public var magnitude: Double.Magnitude 
 ```
 
 ## Methods
@@ -139,3 +162,35 @@ public static func meters(_ value: Double) -> Length
 #### Parameters
 
   - value: The meters of the length.
+
+## Operators
+
+### `-`
+
+``` swift
+public static func - (lhs: Length, rhs: Length) -> Length 
+```
+
+### `+`
+
+``` swift
+public static func + (lhs: Length, rhs: Length) -> Length 
+```
+
+### `<`
+
+``` swift
+public static func < (lhs: Length, rhs: Length) -> Bool 
+```
+
+### `*`
+
+``` swift
+public static func * (lhs: Length, rhs: Length) -> Length 
+```
+
+### `*=`
+
+``` swift
+public static func *= (lhs: inout Length, rhs: Length) 
+```
