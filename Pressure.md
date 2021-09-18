@@ -1,0 +1,181 @@
+# Pressure
+
+Represents / calculates pressure for different units.
+
+``` swift
+public struct Pressure: Equatable 
+```
+
+## Inheritance
+
+`Equatable`
+
+## Initializers
+
+### `init(altitude:)`
+
+Create a new `Pressure` for the given altitude.
+
+``` swift
+public init(altitude: Length) 
+```
+
+#### Parameters
+
+  - altitude: The altitude to calculate the pressure.
+
+## Properties
+
+### `atmosphere`
+
+Access / calculate the pressure as atmosphere.
+
+``` swift
+public var atmosphere: Double 
+```
+
+### `bar`
+
+Access / calculate the pressure as bar.
+
+``` swift
+public var bar: Double 
+```
+
+### `inchesWaterColumn`
+
+Access / calculate the pressure as inches of water column.
+
+``` swift
+public var inchesWaterColumn: Double 
+```
+
+### `millibar`
+
+Access / calculate the pressure as millibar.
+
+``` swift
+public var millibar: Double 
+```
+
+### `pascals`
+
+Access / calculate the pressure as pascals.
+
+``` swift
+public var pascals: Double 
+```
+
+### `psi`
+
+Access / calculate the pressure as psi.
+
+``` swift
+public var psi: Double 
+```
+
+### `torr`
+
+Access / calculate the pressure as torr.
+
+``` swift
+public var torr: Double 
+```
+
+## Methods
+
+### `atmosphere(_:)`
+
+Create a new `Pressure` with the given atmosphere value.
+
+``` swift
+public static func atmosphere(_ value: Double) -> Pressure 
+```
+
+#### Parameters
+
+  - value: The atmosphere value.
+
+### `bar(_:)`
+
+Create a new `Pressure` with the given value.
+
+``` swift
+public static func bar(_ value: Double) -> Pressure 
+```
+
+#### Parameters
+
+  - value: The bar value.
+
+### `inchesWaterColumn(_:)`
+
+Create a new `Pressure` with the given value.
+
+``` swift
+public static func inchesWaterColumn(_ value: Double) -> Pressure 
+```
+
+#### Parameters
+
+  - value: The inches of water column value.
+
+### `millibar(_:)`
+
+Create a new `Pressure` with the given value.
+
+``` swift
+public static func millibar(_ value: Double) -> Pressure 
+```
+
+#### Parameters
+
+  - value: The millibar value.
+
+### `pascals(_:)`
+
+Create a new `Pressure` with the given value.
+
+``` swift
+public static func pascals(_ value: Double) -> Pressure 
+```
+
+#### Parameters
+
+  - value: The pascals value.
+
+### `psi(_:)`
+
+Create a new `Pressure` with the given value.
+
+``` swift
+public static func psi(_ value: Double) -> Pressure 
+```
+
+#### Parameters
+
+  - value: The psi value.
+
+### `torr(_:)`
+
+Create a new `Pressure` with the given value.
+
+``` swift
+public static func torr(_ value: Double) -> Pressure 
+```
+
+#### Parameters
+
+  - value: The torr value.
+
+### `vaporPressure(at:)`
+
+Calculate the vapor pressure of air at a given temperature.
+
+``` swift
+public static func vaporPressure(at temperature: Temperature) -> Pressure 
+```
+
+#### Parameters
+
+  - temperature: The temperature to calculate the vapor pressure of.
