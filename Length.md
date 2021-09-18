@@ -12,6 +12,12 @@ public struct Length: Equatable
 
 ## Initializers
 
+### `init(_:units:)`
+
+``` swift
+public init(_ value: Double, units: LengthUnit = .feet) 
+```
+
 ### `init(floatLiteral:)`
 
 ``` swift
@@ -25,6 +31,26 @@ public init(integerLiteral value: Int)
 ```
 
 ## Properties
+
+### `defaultUnits`
+
+The default units used for a Length.
+
+``` swift
+public static var defaultUnits: LengthUnit = .feet
+```
+
+### `rawValue`
+
+``` swift
+public var rawValue: Double = 0
+```
+
+### `units`
+
+``` swift
+public var units: LengthUnit = .feet
+```
 
 ### `centimeters`
 

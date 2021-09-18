@@ -68,7 +68,7 @@ public var pascals: Double
 
 ### `psi`
 
-Access / calculate the pressure as psi.
+Access / calculate the pressure as psi guage.
 
 ``` swift
 public var psi: Double 
@@ -154,7 +154,7 @@ public static func psi(_ value: Double) -> Pressure
 
 #### Parameters
 
-  - value: The psi value.
+  - value: The psi guage value.
 
 ### `torr(_:)`
 

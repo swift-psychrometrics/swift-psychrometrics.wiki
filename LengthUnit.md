@@ -1,6 +1,6 @@
 # LengthUnit
 
-Represents a symbol for a unit of length.
+Represents unit of measure used in a `Length`.
 
 ``` swift
 public enum LengthUnit: String, Equatable, Codable, Hashable, CaseIterable 
@@ -42,10 +42,4 @@ case inches = "in"
 
 ``` swift
 public var symbol: String 
-```
-
-### `lengthKeyPath`
-
-``` swift
-public var lengthKeyPath: WritableKeyPath<Length, Double> 
 ```

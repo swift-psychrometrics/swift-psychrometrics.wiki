@@ -2,7 +2,7 @@
 
   - [DensityUnit](./DensityUnit)
   - [LengthUnit](./LengthUnit):
-    Represents a symbol for a unit of length.
+    Represents unit of measure used in a `Length`.
   - [PressureUnit](./PressureUnit):
     Represents the different symbols / units of measure for `Pressure`.
   - [TemperatureUnit](./TemperatureUnit):
