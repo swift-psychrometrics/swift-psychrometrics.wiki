@@ -3,19 +3,19 @@
 Represents a unit of length in both SI and IP units.
 
 ``` swift
-public struct Length: Equatable, Hashable 
+public struct Length: Hashable 
 ```
 
 ## Inheritance
 
-`AdditiveArithmetic`, `Comparable`, `Equatable`, `ExpressibleByFloatLiteral`, `ExpressibleByIntegerLiteral`, `Hashable`, `Numeric`
+`Hashable`, [`NumericWithUnitOfMeasure`](./NumericWithUnitOfMeasure), `RawRepresentable`
 
 ## Nested Type Aliases
 
-### `Magnitude`
+### `Units`
 
 ``` swift
-public typealias Magnitude = Double.Magnitude
+public typealias Units = Unit
 ```
 
 ## Initializers
@@ -25,37 +25,11 @@ public typealias Magnitude = Double.Magnitude
 ``` swift
 public init(
     _ value: Double = 0,
-    units: LengthUnit = Self.defaultUnits
+    units: Unit = .default
   ) 
 ```
 
-### `init(floatLiteral:)`
-
-``` swift
-public init(floatLiteral value: Double) 
-```
-
-### `init(integerLiteral:)`
-
-``` swift
-public init(integerLiteral value: Int) 
-```
-
-### `init?(exactly:)`
-
-``` swift
-public init?<T>(exactly source: T) where T: BinaryInteger 
-```
-
 ## Properties
-
-### `defaultUnits`
-
-The default units used for a Length.
-
-``` swift
-public static var defaultUnits: LengthUnit = .feet
-```
 
 ### `rawValue`
 
@@ -66,7 +40,7 @@ public private(set) var rawValue: Double
 ### `units`
 
 ``` swift
-public private(set) var units: LengthUnit
+public private(set) var units: Unit
 ```
 
 ### `centimeters`
@@ -105,12 +79,6 @@ public var meters: Double
 
 ``` swift
 public static var seaLevel: Self 
-```
-
-### `magnitude`
-
-``` swift
-public var magnitude: Double.Magnitude 
 ```
 
 ## Methods
@@ -162,35 +130,3 @@ public static func meters(_ value: Double) -> Length
 #### Parameters
 
   - value: The meters of the length.
-
-## Operators
-
-### `-`
-
-``` swift
-public static func - (lhs: Length, rhs: Length) -> Length 
-```
-
-### `+`
-
-``` swift
-public static func + (lhs: Length, rhs: Length) -> Length 
-```
-
-### `<`
-
-``` swift
-public static func < (lhs: Length, rhs: Length) -> Bool 
-```
-
-### `*`
-
-``` swift
-public static func * (lhs: Length, rhs: Length) -> Length 
-```
-
-### `*=`
-
-``` swift
-public static func *= (lhs: inout Length, rhs: Length) 
-```

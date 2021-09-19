@@ -20,14 +20,14 @@ public typealias Magnitude = Double.Magnitude
 
 ## Initializers
 
-### `init(temperature:humidity:pressure:)`
+### `init(for:at:pressure:)`
 
 Creates a new `Enthalpy` with the given temperature, humidity, and pressure.
 
 ``` swift
 public init(
-    temperature: Temperature,
-    humidity: RelativeHumidity,
+    for temperature: Temperature,
+    at humidity: RelativeHumidity,
     pressure: Pressure
   ) 
 ```
@@ -38,14 +38,14 @@ public init(
   - humidity: The relative humidity of the air.
   - pressure: The pressure of the air.
 
-### `init(temperature:humidity:altitude:)`
+### `init(for:at:altitude:)`
 
 Creates a new `Enthalpy` with the given temperature, humidity, and altitude.
 
 ``` swift
 public init(
-    temperature: Temperature,
-    humidity: RelativeHumidity,
+    for temperature: Temperature,
+    at humidity: RelativeHumidity,
     altitude: Length = .seaLevel
   ) 
 ```
@@ -84,10 +84,10 @@ public init?<T>(exactly source: T) where T: BinaryInteger
 
 ### `rawValue`
 
-The calculated enthalpy of the air.
+The enthalpy of the air based on input state.
 
 ``` swift
-public var rawValue: Double 
+public var rawValue: Double
 ```
 
 ### `magnitude`
@@ -98,19 +98,35 @@ public var magnitude: Double.Magnitude
 
 ## Methods
 
-### `partialPressure(for:at:)`
-
-``` swift
-public static func partialPressure(for temperature: Temperature, at humidity: RelativeHumidity)
-    -> Double
-```
-
 ### `humidityRatio(for:with:)`
 
 The humidity ratio of the air.
 
 ``` swift
-public static func humidityRatio(for pressure: Pressure, with partialPressure: Double) -> Double 
+public static func humidityRatio(
+    for totalPressure: Pressure,
+    with partialPressure: Pressure
+  ) -> Double 
+```
+
+### `humidityRatio(for:with:at:)`
+
+``` swift
+public static func humidityRatio(
+    for temperature: Temperature,
+    with humidity: RelativeHumidity,
+    at altitude: Length
+  ) -> Double 
+```
+
+### `humidityRatio(for:with:at:)`
+
+``` swift
+public static func humidityRatio(
+    for temperature: Temperature,
+    with humidity: RelativeHumidity,
+    at totalPressure: Pressure
+  ) -> Double 
 ```
 
 ## Operators

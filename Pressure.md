@@ -8,14 +8,14 @@ public struct Pressure: Hashable
 
 ## Inheritance
 
-`AdditiveArithmetic`, `Comparable`, `Equatable`, `ExpressibleByFloatLiteral`, `ExpressibleByIntegerLiteral`, `Hashable`, `Numeric`
+`Equatable`, `Hashable`, [`NumericWithUnitOfMeasure`](./NumericWithUnitOfMeasure), `RawRepresentable`
 
 ## Nested Type Aliases
 
-### `Magnitude`
+### `Units`
 
 ``` swift
-public typealias Magnitude = Double.Magnitude
+public typealias Units = Unit
 ```
 
 ## Initializers
@@ -23,7 +23,7 @@ public typealias Magnitude = Double.Magnitude
 ### `init(_:units:)`
 
 ``` swift
-public init(_ value: Double = 0, units: PressureUnit = Self.defaultUnits) 
+public init(_ value: Double = 0, units: Unit = .default) 
 ```
 
 ### `init(altitude:)`
@@ -38,31 +38,7 @@ public init(altitude: Length)
 
   - altitude: The altitude to calculate the pressure.
 
-### `init(floatLiteral:)`
-
-``` swift
-public init(floatLiteral value: Double) 
-```
-
-### `init(integerLiteral:)`
-
-``` swift
-public init(integerLiteral value: Int) 
-```
-
-### `init?(exactly:)`
-
-``` swift
-public init?<T>(exactly source: T) where T: BinaryInteger 
-```
-
 ## Properties
-
-### `defaultUnits`
-
-``` swift
-public static var defaultUnits: PressureUnit = .psi
-```
 
 ### `rawValue`
 
@@ -73,7 +49,7 @@ public private(set) var rawValue: Double
 ### `units`
 
 ``` swift
-public private(set) var units: PressureUnit
+public private(set) var units: Unit
 ```
 
 ### `atmosphere`
@@ -132,13 +108,32 @@ Access / calculate the pressure as torr.
 public var torr: Double 
 ```
 
-### `magnitude`
+## Methods
+
+### `partialPressure(for:at:)`
 
 ``` swift
-public var magnitude: Double.Magnitude 
+public static func partialPressure(for temperature: Temperature, at humidity: RelativeHumidity)
+    -> Pressure
 ```
 
-## Methods
+### `saturationPressure(at:)`
+
+``` swift
+public static func saturationPressure(at temperature: Temperature) -> Pressure 
+```
+
+### `vaporPressure(at:)`
+
+Calculate the vapor pressure of air at a given temperature.
+
+``` swift
+public static func vaporPressure(at temperature: Temperature) -> Pressure 
+```
+
+#### Parameters
+
+  - temperature: The temperature to calculate the vapor pressure of.
 
 ### `atmosphere(_:)`
 
@@ -224,52 +219,10 @@ public static func torr(_ value: Double) -> Pressure
 
   - value: The torr value.
 
-### `vaporPressure(at:)`
-
-Calculate the vapor pressure of air at a given temperature.
-
-``` swift
-public static func vaporPressure(at temperature: Temperature) -> Pressure 
-```
-
-#### Parameters
-
-  - temperature: The temperature to calculate the vapor pressure of.
-
 ## Operators
 
 ### `==`
 
 ``` swift
 public static func == (lhs: Pressure, rhs: Pressure) -> Bool 
-```
-
-### `<`
-
-``` swift
-public static func < (lhs: Pressure, rhs: Pressure) -> Bool 
-```
-
-### `-`
-
-``` swift
-public static func - (lhs: Pressure, rhs: Pressure) -> Pressure 
-```
-
-### `+`
-
-``` swift
-public static func + (lhs: Pressure, rhs: Pressure) -> Pressure 
-```
-
-### `*`
-
-``` swift
-public static func * (lhs: Pressure, rhs: Pressure) -> Pressure 
-```
-
-### `*=`
-
-``` swift
-public static func *= (lhs: inout Pressure, rhs: Pressure) 
 ```

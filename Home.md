@@ -1,11 +1,11 @@
 # Types
 
   - [DensityUnit](./DensityUnit)
-  - [LengthUnit](./LengthUnit):
+  - [Length.Unit](./Length_Unit):
     Represents unit of measure used in a `Length`.
-  - [PressureUnit](./PressureUnit):
+  - [Pressure.Unit](./Pressure_Unit):
     Represents the different symbols / units of measure for `Pressure`.
-  - [TemperatureUnit](./TemperatureUnit):
+  - [Temperature.Unit](./Temperature_Unit):
     Represents the units of measure for a `Temperature`.
   - [Density](./Density):
     Represents / calculates the density of dry-air or water.
@@ -27,6 +27,14 @@
     Represents / calculates temperature in SI and IP units as well as scientific / absolute units.
   - [WetBulb](./WetBulb):
     Represents / calculates the wet-bulb temperature for the given temperature and relative humidity.
+
+# Protocols
+
+  - [Divisible](./Divisible)
+  - [NumericType](./NumericType)
+  - [NumericWithUnitOfMeasure](./NumericWithUnitOfMeasure)
+  - [UnitOfMeasure](./UnitOfMeasure)
+  - [DefaultUnitRepresentable](./DefaultUnitRepresentable)
 
 # Operators
 

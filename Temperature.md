@@ -3,19 +3,19 @@
 Represents / calculates temperature in SI and IP units as well as scientific / absolute units.
 
 ``` swift
-public struct Temperature: Equatable, Hashable 
+public struct Temperature: Hashable 
 ```
 
 ## Inheritance
 
-`AdditiveArithmetic`, `Comparable`, `Equatable`, `ExpressibleByFloatLiteral`, `ExpressibleByIntegerLiteral`, `Hashable`, `Numeric`
+`Equatable`, `Hashable`, [`NumericWithUnitOfMeasure`](./NumericWithUnitOfMeasure), `RawRepresentable`
 
 ## Nested Type Aliases
 
-### `Magnitude`
+### `Units`
 
 ``` swift
-public typealias Magnitude = Double.Magnitude
+public typealias Units = Unit
 ```
 
 ## Initializers
@@ -23,34 +23,10 @@ public typealias Magnitude = Double.Magnitude
 ### `init(_:units:)`
 
 ``` swift
-public init(_ value: Double, units: TemperatureUnit = Self.defaultUnits) 
-```
-
-### `init(integerLiteral:)`
-
-``` swift
-public init(integerLiteral value: Int) 
-```
-
-### `init(floatLiteral:)`
-
-``` swift
-public init(floatLiteral value: Double) 
-```
-
-### `init?(exactly:)`
-
-``` swift
-public init?<T>(exactly source: T) where T: BinaryInteger 
+public init(_ value: Double, units: Unit = .default) 
 ```
 
 ## Properties
-
-### `defaultUnits`
-
-``` swift
-public static var defaultUnits: TemperatureUnit = .fahrenheit
-```
 
 ### `rawValue`
 
@@ -61,7 +37,7 @@ public private(set) var rawValue: Double
 ### `units`
 
 ``` swift
-public private(set) var units: TemperatureUnit
+public private(set) var units: Unit
 ```
 
 ### `celsius`
@@ -96,18 +72,6 @@ Access / calculate the temperatre in rankine.
 public var rankine: Double 
 ```
 
-### `zero`
-
-``` swift
-public static var zero: Temperature 
-```
-
-### `magnitude`
-
-``` swift
-public var magnitude: Double.Magnitude 
-```
-
 ## Methods
 
 ### `dewPoint(humidity:)`
@@ -122,12 +86,12 @@ public func dewPoint(humidity: RelativeHumidity) -> DewPoint
 
   - humidity: The relative humidity to use to calculate the dew-point.
 
-### `enthalpy(humidity:altitude:)`
+### `enthalpy(at:altitude:)`
 
 Calculates the enthalpy for the temperature at a given relative humidity and altitude.
 
 ``` swift
-public func enthalpy(humidity: RelativeHumidity, altitude: Length) -> Enthalpy 
+public func enthalpy(at humidity: RelativeHumidity, altitude: Length) -> Enthalpy 
 ```
 
 #### Parameters
@@ -135,12 +99,12 @@ public func enthalpy(humidity: RelativeHumidity, altitude: Length) -> Enthalpy
   - humidity: The relative humidity of the air.
   - altitude: The altitude of the air.
 
-### `enthalpy(humidity:pressure:)`
+### `enthalpy(at:pressure:)`
 
 Calculates the enthalpy for the temperature at a given relative humidity and pressure.
 
 ``` swift
-public func enthalpy(humidity: RelativeHumidity, pressure: Pressure) -> Enthalpy 
+public func enthalpy(at humidity: RelativeHumidity, pressure: Pressure) -> Enthalpy 
 ```
 
 #### Parameters
@@ -223,32 +187,8 @@ public func wetBulb(humidity: RelativeHumidity) -> WetBulb
 
 ## Operators
 
-### `-`
+### `==`
 
 ``` swift
-public static func - (lhs: Temperature, rhs: Temperature) -> Temperature 
-```
-
-### `+`
-
-``` swift
-public static func + (lhs: Temperature, rhs: Temperature) -> Temperature 
-```
-
-### `<`
-
-``` swift
-public static func < (lhs: Temperature, rhs: Temperature) -> Bool 
-```
-
-### `*`
-
-``` swift
-public static func * (lhs: Temperature, rhs: Temperature) -> Temperature 
-```
-
-### `*=`
-
-``` swift
-public static func *= (lhs: inout Temperature, rhs: Temperature) 
+public static func == (lhs: Temperature, rhs: Temperature) -> Bool 
 ```
