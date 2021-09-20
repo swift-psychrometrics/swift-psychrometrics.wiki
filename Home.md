@@ -31,12 +31,28 @@
 
 # Protocols
 
-  - [Divisible](./Divisible)
-  - [NumericType](./NumericType)
-  - [RawValueInitializable](./RawValueInitializable)
-  - [NumericWithUnitOfMeasure](./NumericWithUnitOfMeasure)
-  - [UnitOfMeasure](./UnitOfMeasure)
-  - [DefaultUnitRepresentable](./DefaultUnitRepresentable)
+  - [DefaultRepresentable](./DefaultRepresentable):
+    Represents a type that can give a default value for itself.
+  - [Divisible](./Divisible):
+    A type that supports division.
+  - [NumericType](./NumericType):
+    Represents the numeric operations by most of the types the library exposes.  Because a lot of the types also have unit of measure
+    conversions some of the operations are safe given the units are the same.  If the units are not the same, we try to do the right thing
+    and convert them to a unified type based on the units for the left side of the operation.  If you are programatically creating values then
+    it is recommended to work on the underlying raw value of the type.
+  - [RawNumericType](./RawNumericType):
+    Represents a type that is both a `NumericType` and `RawInitializable`.
+  - [NumericWithUnitOfMeasureRepresentable](./NumericWithUnitOfMeasureRepresentable):
+    Represents a number that also has a unit of measure associated with it.  It should have the ability
+    to convert the raw value to a different unit of measure for the type.
+  - [NumberWithUnitOfMeasure](./NumberWithUnitOfMeasure):
+    Represents a type that is `NumericWithUnitOfMeasureRepresentable` and `RawInitializable`.
+  - [RawInitializable](./RawInitializable):
+    A raw representable type that has a non-fallable initializer.
+  - [UnitOfMeasureRepresentable](./UnitOfMeasureRepresentable):
+    Represents a unit of measure for a container type.
+  - [UnitOfMeasure](./UnitOfMeasure):
+    Represents the default contract for the unit of measures for this library.
 
 # Operators
 

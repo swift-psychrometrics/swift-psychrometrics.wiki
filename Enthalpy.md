@@ -8,7 +8,7 @@ public struct Enthalpy
 
 ## Inheritance
 
-`Equatable`, [`NumericType`](./NumericType), [`RawValueInitializable`](./RawValueInitializable)
+[`RawNumericType`](./RawNumericType)
 
 ## Nested Type Aliases
 
@@ -88,7 +88,7 @@ public var rawValue: Double
 
 ### `humidityRatio(for:with:)`
 
-The humidity ratio of the air.
+The humidity ratio of the air for the given total pressure and partial pressure.
 
 ``` swift
 public static func humidityRatio(
@@ -97,7 +97,14 @@ public static func humidityRatio(
   ) -> Double 
 ```
 
+#### Parameters
+
+  - totalPressure: The total pressure of the air.
+  - partialPressure: The partial pressure of the air.
+
 ### `humidityRatio(for:with:at:)`
+
+The humidity ratio of the air for the given temperature, humidity, and altitude.
 
 ``` swift
 public static func humidityRatio(
@@ -107,7 +114,15 @@ public static func humidityRatio(
   ) -> Double 
 ```
 
+#### Parameters
+
+  - temperature: The temperature of the air.
+  - humidity: The humidity of the air.
+  - altitude: The altitude of the air.
+
 ### `humidityRatio(for:with:at:)`
+
+The humidity ratio of the air for the given temperature, humidity, and pressure.
 
 ``` swift
 public static func humidityRatio(
@@ -117,10 +132,8 @@ public static func humidityRatio(
   ) -> Double 
 ```
 
-## Operators
+#### Parameters
 
-### `==`
-
-``` swift
-public static func == (lhs: Enthalpy, rhs: Enthalpy) -> Bool 
-```
+  - temperature: The temperature of the air.
+  - humidity: The humidity of the air.
+  - totalPressure: The pressure of the air.

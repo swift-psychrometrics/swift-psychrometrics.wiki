@@ -21,12 +21,15 @@
 <details>
 <summary>Protocols</summary>
 
-  - [DefaultUnitRepresentable](./DefaultUnitRepresentable)
+  - [DefaultRepresentable](./DefaultRepresentable)
   - [Divisible](./Divisible)
+  - [NumberWithUnitOfMeasure](./NumberWithUnitOfMeasure)
   - [NumericType](./NumericType)
-  - [NumericWithUnitOfMeasure](./NumericWithUnitOfMeasure)
-  - [RawValueInitializable](./RawValueInitializable)
+  - [NumericWithUnitOfMeasureRepresentable](./NumericWithUnitOfMeasureRepresentable)
+  - [RawInitializable](./RawInitializable)
+  - [RawNumericType](./RawNumericType)
   - [UnitOfMeasure](./UnitOfMeasure)
+  - [UnitOfMeasureRepresentable](./UnitOfMeasureRepresentable)
 
 </details>
 

@@ -15,7 +15,7 @@ let humidity = 50%
 
 ## Inheritance
 
-`Equatable`, [`NumericType`](./NumericType), [`RawValueInitializable`](./RawValueInitializable)
+`Equatable`, [`RawNumericType`](./RawNumericType)
 
 ## Nested Type Aliases
 

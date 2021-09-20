@@ -8,7 +8,7 @@ public enum Unit: String, Equatable, Codable, Hashable, CaseIterable
 
 ## Inheritance
 
-`CaseIterable`, `Codable`, [`DefaultUnitRepresentable`](./DefaultUnitRepresentable), `Equatable`, `Hashable`, `String`, [`UnitOfMeasure`](./UnitOfMeasure)
+`CaseIterable`, `Codable`, `Equatable`, `Hashable`, `String`, [`UnitOfMeasure`](./UnitOfMeasure)
 
 ## Nested Type Aliases
 
@@ -58,12 +58,4 @@ The symbol string for the unit of length.
 
 ``` swift
 public var symbol: String 
-```
-
-### `keyPath`
-
-The key-path on a `Length` for the units.
-
-``` swift
-public var keyPath: WritableKeyPath<Length, Double> 
 ```

@@ -3,12 +3,12 @@
 Represents / calculates the grains of moisture for air.
 
 ``` swift
-public struct GrainsOfMoisture: Equatable 
+public struct GrainsOfMoisture 
 ```
 
 ## Inheritance
 
-`Equatable`, [`NumericType`](./NumericType), [`RawValueInitializable`](./RawValueInitializable)
+[`RawNumericType`](./RawNumericType)
 
 ## Nested Type Aliases
 

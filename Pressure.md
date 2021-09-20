@@ -8,9 +8,15 @@ public struct Pressure: Hashable
 
 ## Inheritance
 
-`Hashable`, [`RawValueInitializable`](./RawValueInitializable), [`NumericWithUnitOfMeasure`](./NumericWithUnitOfMeasure)
+`Hashable`, [`NumberWithUnitOfMeasure`](./NumberWithUnitOfMeasure)
 
 ## Nested Type Aliases
+
+### `FloatLiteralType`
+
+``` swift
+public typealias FloatLiteralType = Double.FloatLiteralType
+```
 
 ### `IntegerLiteralType`
 
@@ -80,12 +86,12 @@ Access / calculate the pressure as bar.
 public var bar: Double 
 ```
 
-### `inchesWaterColumn`
+### `inchesWater`
 
 Access / calculate the pressure as inches of water column.
 
 ``` swift
-public var inchesWaterColumn: Double 
+public var inchesWater: Double 
 ```
 
 ### `millibar`
@@ -124,10 +130,19 @@ public var torr: Double
 
 ### `partialPressure(for:at:)`
 
+Calculates the partial pressure of air for the given temperature and humidity.
+
 ``` swift
-public static func partialPressure(for temperature: Temperature, at humidity: RelativeHumidity)
-    -> Pressure
+public static func partialPressure(
+    for temperature: Temperature,
+    at humidity: RelativeHumidity
+  ) -> Pressure 
 ```
+
+#### Parameters
+
+  - temperature: The temperature of the air.
+  - humidity: The relative humidity of the air.
 
 ### `saturationPressure(at:)`
 
@@ -171,12 +186,12 @@ public static func bar(_ value: Double) -> Pressure
 
   - value: The bar value.
 
-### `inchesWaterColumn(_:)`
+### `inchesWater(_:)`
 
 Create a new `Pressure` with the given value.
 
 ``` swift
-public static func inchesWaterColumn(_ value: Double) -> Pressure 
+public static func inchesWater(_ value: Double) -> Pressure 
 ```
 
 #### Parameters
@@ -230,3 +245,9 @@ public static func torr(_ value: Double) -> Pressure
 #### Parameters
 
   - value: The torr value.
+
+### `keyPath(for:)`
+
+``` swift
+public static func keyPath(for units: Unit) -> WritableKeyPath<Pressure, Double> 
+```

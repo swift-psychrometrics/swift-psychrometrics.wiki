@@ -8,7 +8,7 @@ public struct DewPoint
 
 ## Inheritance
 
-[`NumericType`](./NumericType), [`RawValueInitializable`](./RawValueInitializable)
+[`RawNumericType`](./RawNumericType)
 
 ## Nested Type Aliases
 

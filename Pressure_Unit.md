@@ -8,7 +8,7 @@ public enum Unit: String, Equatable, Hashable, CaseIterable
 
 ## Inheritance
 
-`CaseIterable`, [`DefaultUnitRepresentable`](./DefaultUnitRepresentable), `Equatable`, `Hashable`, `String`, [`UnitOfMeasure`](./UnitOfMeasure)
+`CaseIterable`, `Equatable`, `Hashable`, `String`, [`UnitOfMeasure`](./UnitOfMeasure)
 
 ## Nested Type Aliases
 
@@ -74,10 +74,4 @@ public static var `default`: Self = .psi
 
 ``` swift
 public var symbol: String 
-```
-
-### `keyPath`
-
-``` swift
-public var keyPath: WritableKeyPath<Pressure, Double> 
 ```

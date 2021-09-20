@@ -1,25 +1,11 @@
 # UnitOfMeasure
 
-``` swift
-public protocol UnitOfMeasure 
-```
-
-## Requirements
-
-### Container
+Represents the default contract for the unit of measures for this library.
 
 ``` swift
-associatedtype Container
+public protocol UnitOfMeasure: UnitOfMeasureRepresentable, DefaultRepresentable 
 ```
 
-### Number
+## Inheritance
 
-``` swift
-associatedtype Number: NumericType
-```
-
-### keyPath
-
-``` swift
-var keyPath: WritableKeyPath<Container, Number> 
-```
+[`DefaultRepresentable`](./DefaultRepresentable), [`UnitOfMeasureRepresentable`](./UnitOfMeasureRepresentable)

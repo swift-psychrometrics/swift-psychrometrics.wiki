@@ -8,9 +8,15 @@ public struct Temperature: Hashable
 
 ## Inheritance
 
-`Hashable`, [`RawValueInitializable`](./RawValueInitializable), [`NumericWithUnitOfMeasure`](./NumericWithUnitOfMeasure)
+`Hashable`, [`NumberWithUnitOfMeasure`](./NumberWithUnitOfMeasure)
 
 ## Nested Type Aliases
+
+### `FloatLiteralType`
+
+``` swift
+public typealias FloatLiteralType = Double.FloatLiteralType
+```
 
 ### `IntegerLiteralType`
 
@@ -184,6 +190,12 @@ public static func rankine(_ value: Double) -> Temperature
 #### Parameters
 
   - value: The rankine value of the temperature.
+
+### `keyPath(for:)`
+
+``` swift
+public static func keyPath(for units: Unit) -> WritableKeyPath<Temperature, Double> 
+```
 
 ### `wetBulb(at:)`
 

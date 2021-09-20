@@ -8,7 +8,7 @@ public struct WetBulb
 
 ## Inheritance
 
-[`NumericType`](./NumericType), [`RawValueInitializable`](./RawValueInitializable)
+[`RawNumericType`](./RawNumericType)
 
 ## Nested Type Aliases
 

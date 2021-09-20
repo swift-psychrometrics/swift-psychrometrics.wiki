@@ -8,7 +8,7 @@ public enum Unit: String, Equatable, CaseIterable, Codable, Hashable
 
 ## Inheritance
 
-`CaseIterable`, `Codable`, `Equatable`, `Hashable`, `String`, [`UnitOfMeasure`](./UnitOfMeasure), [`DefaultUnitRepresentable`](./DefaultUnitRepresentable)
+`CaseIterable`, `Codable`, `Equatable`, `Hashable`, `String`, [`UnitOfMeasure`](./UnitOfMeasure)
 
 ## Nested Type Aliases
 
@@ -56,10 +56,4 @@ public static var `default`: Self = .fahrenheit
 
 ``` swift
 public var symbol: String 
-```
-
-### `keyPath`
-
-``` swift
-public var keyPath: WritableKeyPath<Temperature, Double> 
 ```

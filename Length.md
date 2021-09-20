@@ -8,9 +8,15 @@ public struct Length: Hashable
 
 ## Inheritance
 
-`Hashable`, [`RawValueInitializable`](./RawValueInitializable), [`NumericWithUnitOfMeasure`](./NumericWithUnitOfMeasure)
+`Hashable`, [`NumberWithUnitOfMeasure`](./NumberWithUnitOfMeasure)
 
 ## Nested Type Aliases
+
+### `FloatLiteralType`
+
+``` swift
+public typealias FloatLiteralType = Double.FloatLiteralType
+```
 
 ### `Magnitude`
 
@@ -142,3 +148,11 @@ public static func meters(_ value: Double) -> Length
 #### Parameters
 
   - value: The meters of the length.
+
+### `keyPath(for:)`
+
+The key-path on a `Length` for the units.
+
+``` swift
+public static func keyPath(for units: Unit) -> WritableKeyPath<Length, Double> 
+```
