@@ -146,21 +146,15 @@ public static func partialPressure(
 
 ### `saturationPressure(at:)`
 
+Calculate the saturation pressure of air at a given temperature.
+
 ``` swift
 public static func saturationPressure(at temperature: Temperature) -> Pressure 
 ```
 
-### `vaporPressure(at:)`
-
-Calculate the vapor pressure of air at a given temperature.
-
-``` swift
-public static func vaporPressure(at temperature: Temperature) -> Pressure 
-```
-
 #### Parameters
 
-  - temperature: The temperature to calculate the vapor pressure of.
+  - temperature: The temperature to calculate the saturation pressure of.
 
 ### `atmosphere(_:)`
 

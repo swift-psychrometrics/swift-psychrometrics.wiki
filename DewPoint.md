@@ -70,7 +70,14 @@ public var rawValue: Temperature
 
 ### `calculate(for:at:)`
 
+Calculate the dew-point temperature for the given temperature and humidity.
+
 ``` swift
 public static func calculate(for temperature: Temperature, at humidity: RelativeHumidity)
     -> Temperature
 ```
+
+#### Parameters
+
+  - temperature: The dry-bulb temperature of the air.
+  - humidity: The relative humidity of the air.

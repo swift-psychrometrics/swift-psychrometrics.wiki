@@ -197,6 +197,18 @@ public static func rankine(_ value: Double) -> Temperature
 public static func keyPath(for units: Unit) -> WritableKeyPath<Temperature, Double> 
 ```
 
+### `atAltitude(_:)`
+
+Create a `Temperature` as a function of the given altitude.
+
+``` swift
+public static func atAltitude(_ altitude: Length) -> Temperature 
+```
+
+#### Parameters
+
+  - altitude: The altitude to calculate the temperature.
+
 ### `wetBulb(at:)`
 
 Calculate the wet-bulb temperature for the given relative humidity.
