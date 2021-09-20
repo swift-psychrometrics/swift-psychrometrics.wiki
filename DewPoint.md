@@ -3,6 +3,7 @@
 Represents / calculates the dew-point.
 
 ``` swift
+@dynamicMemberLookup
 public struct DewPoint 
 ```
 

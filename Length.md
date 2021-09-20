@@ -40,6 +40,8 @@ public typealias Units = Unit
 
 ### `init(_:units:)`
 
+Create a new `Length` with the given value and units.
+
 ``` swift
 public init(
     _ value: Double = 0,
@@ -47,15 +49,24 @@ public init(
   ) 
 ```
 
+#### Parameters
+
+  - value: The value of the length.
+  - units: The unit of measure for the length.
+
 ## Properties
 
 ### `rawValue`
+
+The raw value of the length for the units set on the instance.
 
 ``` swift
 public private(set) var rawValue: Double
 ```
 
 ### `units`
+
+The unit of measure for the lenght set on the instance.
 
 ``` swift
 public private(set) var units: Unit

@@ -1,6 +1,8 @@
 <details>
 <summary>Types</summary>
 
+  - [Condition](./Condition)
+  - [ConditionEnvelope](./ConditionEnvelope)
   - [Density](./Density)
   - [DensityUnit](./DensityUnit)
   - [DewPoint](./DewPoint)
@@ -30,6 +32,15 @@
   - [RawNumericType](./RawNumericType)
   - [UnitOfMeasure](./UnitOfMeasure)
   - [UnitOfMeasureRepresentable](./UnitOfMeasureRepresentable)
+
+</details>
+
+<details>
+<summary>Global Functions</summary>
+
+  - [totalDeliveredHeat(\_:\_:airflow:)](./totalDeliveredHeat\(____airflow_\))
+  - [totalDeliveredHeat(\_:airflow:)](./totalDeliveredHeat\(__airflow_\))
+  - [totalDeliveredHeat(supply:return:airflow:)](./totalDeliveredHeat\(supply_return_airflow_\))
 
 </details>
 

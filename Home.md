@@ -13,6 +13,8 @@
     Represents / calculates the dew-point.
   - [Enthalpy](./Enthalpy):
     Represents / calculates the enthalpy of moist air.
+  - [Condition](./Condition)
+  - [ConditionEnvelope](./ConditionEnvelope)
   - [GrainsOfMoisture](./GrainsOfMoisture):
     Represents / calculates the grains of moisture for air.
   - [Length](./Length):
@@ -53,6 +55,12 @@
     Represents a unit of measure for a container type.
   - [UnitOfMeasure](./UnitOfMeasure):
     Represents the default contract for the unit of measures for this library.
+
+# Global Functions
+
+  - [totalDeliveredHeat(\_:​\_:​airflow:​)](./totalDeliveredHeat\(____airflow_\))
+  - [totalDeliveredHeat(\_:​airflow:​)](./totalDeliveredHeat\(__airflow_\))
+  - [totalDeliveredHeat(supply:​return:​airflow:​)](./totalDeliveredHeat\(supply_return_airflow_\))
 
 # Operators
 
