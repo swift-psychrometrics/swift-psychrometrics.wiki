@@ -10,16 +10,10 @@ public protocol NumericWithUnitOfMeasure: NumericType
 
 ## Default Implementations
 
-### `clone(_:)`
-
-``` swift
-public func clone(_ newValue: Double) -> Self 
-```
-
 ### `init(_:)`
 
 ``` swift
-public init(_ value: Double) 
+public init(_ value: Number) 
 ```
 
 ### `zero`
@@ -28,34 +22,22 @@ public init(_ value: Double)
 public static var zero: Self 
 ```
 
-### `init?(rawValue:)`
-
-``` swift
-public init?(rawValue: Double) 
-```
-
 ### `init(integerLiteral:)`
 
 ``` swift
-public init(integerLiteral value: Int) 
+public init(integerLiteral value: IntegerLiteralType) 
 ```
 
 ### `init(floatLiteral:)`
 
 ``` swift
-public init(floatLiteral value: Double) 
-```
-
-### `magnitude`
-
-``` swift
-public var magnitude: Self 
+public init(floatLiteral value: Number.FloatLiteralType) 
 ```
 
 ### `subscript(units:)`
 
 ``` swift
-public subscript(units: Units) -> Double 
+public subscript(units: Units) -> Number 
 ```
 
 ### `+`
@@ -114,6 +96,18 @@ public static func == (lhs: Self, rhs: Self) -> Bool
 associatedtype Units: UnitOfMeasure
 ```
 
+### Number
+
+``` swift
+associatedtype Number: NumericType
+```
+
+### rawValue
+
+``` swift
+var rawValue: Number 
+```
+
 ### units
 
 ``` swift
@@ -123,5 +117,5 @@ var units: Units
 ### init(\_:​units:​)
 
 ``` swift
-init(_ value: Double, units: Units)
+init(_ value: Number, units: Units)
 ```

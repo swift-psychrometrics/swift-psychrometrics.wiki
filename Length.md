@@ -8,9 +8,21 @@ public struct Length: Hashable
 
 ## Inheritance
 
-`Hashable`, [`NumericWithUnitOfMeasure`](./NumericWithUnitOfMeasure), `RawRepresentable`
+`Hashable`, [`RawValueInitializable`](./RawValueInitializable), [`NumericWithUnitOfMeasure`](./NumericWithUnitOfMeasure)
 
 ## Nested Type Aliases
+
+### `Magnitude`
+
+``` swift
+public typealias Magnitude = Double.Magnitude
+```
+
+### `IntegerLiteralType`
+
+``` swift
+public typealias IntegerLiteralType = Double.IntegerLiteralType
+```
 
 ### `Units`
 

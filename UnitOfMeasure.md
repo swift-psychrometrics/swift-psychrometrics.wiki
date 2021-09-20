@@ -12,8 +12,14 @@ public protocol UnitOfMeasure
 associatedtype Container
 ```
 
+### Number
+
+``` swift
+associatedtype Number: NumericType
+```
+
 ### keyPath
 
 ``` swift
-var keyPath: WritableKeyPath<Container, Double> 
+var keyPath: WritableKeyPath<Container, Number> 
 ```

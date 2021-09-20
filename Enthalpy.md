@@ -8,14 +8,26 @@ public struct Enthalpy
 
 ## Inheritance
 
-`AdditiveArithmetic`, `Comparable`, `Equatable`, `ExpressibleByFloatLiteral`, `ExpressibleByIntegerLiteral`, `Numeric`
+`Equatable`, [`NumericType`](./NumericType), [`RawValueInitializable`](./RawValueInitializable)
 
 ## Nested Type Aliases
+
+### `FloatLiteralType`
+
+``` swift
+public typealias FloatLiteralType = Double.FloatLiteralType
+```
 
 ### `Magnitude`
 
 ``` swift
 public typealias Magnitude = Double.Magnitude
+```
+
+### `IntegerLiteralType`
+
+``` swift
+public typealias IntegerLiteralType = Double.IntegerLiteralType
 ```
 
 ## Initializers
@@ -62,24 +74,6 @@ public init(
 public init(_ value: Double) 
 ```
 
-### `init(integerLiteral:)`
-
-``` swift
-public init(integerLiteral value: Int) 
-```
-
-### `init(floatLiteral:)`
-
-``` swift
-public init(floatLiteral value: Double) 
-```
-
-### `init?(exactly:)`
-
-``` swift
-public init?<T>(exactly source: T) where T: BinaryInteger 
-```
-
 ## Properties
 
 ### `rawValue`
@@ -88,12 +82,6 @@ The enthalpy of the air based on input state.
 
 ``` swift
 public var rawValue: Double
-```
-
-### `magnitude`
-
-``` swift
-public var magnitude: Double.Magnitude 
 ```
 
 ## Methods
@@ -135,34 +123,4 @@ public static func humidityRatio(
 
 ``` swift
 public static func == (lhs: Enthalpy, rhs: Enthalpy) -> Bool 
-```
-
-### `<`
-
-``` swift
-public static func < (lhs: Enthalpy, rhs: Enthalpy) -> Bool 
-```
-
-### `-`
-
-``` swift
-public static func - (lhs: Enthalpy, rhs: Enthalpy) -> Enthalpy 
-```
-
-### `+`
-
-``` swift
-public static func + (lhs: Enthalpy, rhs: Enthalpy) -> Enthalpy 
-```
-
-### `*`
-
-``` swift
-public static func * (lhs: Enthalpy, rhs: Enthalpy) -> Enthalpy 
-```
-
-### `*=`
-
-``` swift
-public static func *= (lhs: inout Enthalpy, rhs: Enthalpy) 
 ```

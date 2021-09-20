@@ -8,7 +8,7 @@ public struct GrainsOfMoisture: Equatable
 
 ## Inheritance
 
-`AdditiveArithmetic`, `Comparable`, `Equatable`, `ExpressibleByFloatLiteral`, `ExpressibleByIntegerLiteral`, `Numeric`
+`Equatable`, [`NumericType`](./NumericType), [`RawValueInitializable`](./RawValueInitializable)
 
 ## Nested Type Aliases
 
@@ -16,6 +16,18 @@ public struct GrainsOfMoisture: Equatable
 
 ``` swift
 public typealias Magnitude = Double.Magnitude
+```
+
+### `IntegerLiteralType`
+
+``` swift
+public typealias IntegerLiteralType = Double.IntegerLiteralType
+```
+
+### `FloatLiteralType`
+
+``` swift
+public typealias FloatLiteralType = Double.FloatLiteralType
 ```
 
 ## Initializers
@@ -62,24 +74,6 @@ public init(
   - humidity: The relative humidity of the air.
   - altitude: The altitude of the air.
 
-### `init(floatLiteral:)`
-
-``` swift
-public init(floatLiteral value: Double) 
-```
-
-### `init(integerLiteral:)`
-
-``` swift
-public init(integerLiteral value: Int) 
-```
-
-### `init?(exactly:)`
-
-``` swift
-public init?<T>(exactly source: T) where T: BinaryInteger 
-```
-
 ## Properties
 
 ### `moleWeightWater`
@@ -106,12 +100,6 @@ The calculated grains per pound of air.
 public var rawValue: Double
 ```
 
-### `magnitude`
-
-``` swift
-public var magnitude: Double.Magnitude 
-```
-
 ## Methods
 
 ### `saturationHumidity(vaporPressure:ambientPressure:)`
@@ -119,36 +107,4 @@ public var magnitude: Double.Magnitude
 ``` swift
 public static func saturationHumidity(vaporPressure: Pressure, ambientPressure: Pressure)
     -> Double
-```
-
-## Operators
-
-### `<`
-
-``` swift
-public static func < (lhs: GrainsOfMoisture, rhs: GrainsOfMoisture) -> Bool 
-```
-
-### `-`
-
-``` swift
-public static func - (lhs: GrainsOfMoisture, rhs: GrainsOfMoisture) -> GrainsOfMoisture 
-```
-
-### `+`
-
-``` swift
-public static func + (lhs: GrainsOfMoisture, rhs: GrainsOfMoisture) -> GrainsOfMoisture 
-```
-
-### `*`
-
-``` swift
-public static func * (lhs: GrainsOfMoisture, rhs: GrainsOfMoisture) -> GrainsOfMoisture 
-```
-
-### `*=`
-
-``` swift
-public static func *= (lhs: inout GrainsOfMoisture, rhs: GrainsOfMoisture) 
 ```

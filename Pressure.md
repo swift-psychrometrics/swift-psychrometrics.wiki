@@ -8,9 +8,21 @@ public struct Pressure: Hashable
 
 ## Inheritance
 
-`Equatable`, `Hashable`, [`NumericWithUnitOfMeasure`](./NumericWithUnitOfMeasure), `RawRepresentable`
+`Hashable`, [`RawValueInitializable`](./RawValueInitializable), [`NumericWithUnitOfMeasure`](./NumericWithUnitOfMeasure)
 
 ## Nested Type Aliases
+
+### `IntegerLiteralType`
+
+``` swift
+public typealias IntegerLiteralType = Double.IntegerLiteralType
+```
+
+### `Magnitude`
+
+``` swift
+public typealias Magnitude = Double.Magnitude
+```
 
 ### `Units`
 
@@ -218,11 +230,3 @@ public static func torr(_ value: Double) -> Pressure
 #### Parameters
 
   - value: The torr value.
-
-## Operators
-
-### `==`
-
-``` swift
-public static func == (lhs: Pressure, rhs: Pressure) -> Bool 
-```

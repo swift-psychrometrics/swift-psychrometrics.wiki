@@ -8,9 +8,21 @@ public struct Temperature: Hashable
 
 ## Inheritance
 
-`Equatable`, `Hashable`, [`NumericWithUnitOfMeasure`](./NumericWithUnitOfMeasure), `RawRepresentable`
+`Hashable`, [`RawValueInitializable`](./RawValueInitializable), [`NumericWithUnitOfMeasure`](./NumericWithUnitOfMeasure)
 
 ## Nested Type Aliases
+
+### `IntegerLiteralType`
+
+``` swift
+public typealias IntegerLiteralType = Double.IntegerLiteralType
+```
+
+### `Magnitude`
+
+``` swift
+public typealias Magnitude = Double.Magnitude
+```
 
 ### `Units`
 
@@ -173,22 +185,14 @@ public static func rankine(_ value: Double) -> Temperature
 
   - value: The rankine value of the temperature.
 
-### `wetBulb(humidity:)`
+### `wetBulb(at:)`
 
 Calculate the wet-bulb temperature for the given relative humidity.
 
 ``` swift
-public func wetBulb(humidity: RelativeHumidity) -> WetBulb 
+public func wetBulb(at humidity: RelativeHumidity) -> WetBulb 
 ```
 
 #### Parameters
 
   - humidity: The relative humidity.
-
-## Operators
-
-### `==`
-
-``` swift
-public static func == (lhs: Temperature, rhs: Temperature) -> Bool 
-```

@@ -8,9 +8,21 @@ public struct DewPoint
 
 ## Inheritance
 
-`AdditiveArithmetic`, `Comparable`, `Equatable`, `ExpressibleByFloatLiteral`, `ExpressibleByIntegerLiteral`, `Numeric`
+[`NumericType`](./NumericType), [`RawValueInitializable`](./RawValueInitializable)
 
 ## Nested Type Aliases
+
+### `IntegerLiteralType`
+
+``` swift
+public typealias IntegerLiteralType = Temperature.IntegerLiteralType
+```
+
+### `FloatLiteralType`
+
+``` swift
+public typealias FloatLiteralType = Temperature.FloatLiteralType
+```
 
 ### `Magnitude`
 
@@ -33,86 +45,31 @@ public init(temperature: Temperature, humidity: RelativeHumidity)
   - temperature: The temperature.
   - humidity: The relative humidity.
 
-### `init(temperature:)`
+### `init(_:)`
 
 Creates a new `DewPoint` as the temperaure given.
 
 ``` swift
-public init(temperature: Temperature) 
+public init(_ value: Temperature) 
 ```
 
 #### Parameters
 
   - temperature: The dew-point temperature to set on the instance.
 
-### `init(floatLiteral:)`
-
-``` swift
-public init(floatLiteral value: Double) 
-```
-
-### `init(integerLiteral:)`
-
-``` swift
-public init(integerLiteral value: Int) 
-```
-
-### `init?(exactly:)`
-
-``` swift
-public init?<T>(exactly source: T) where T: BinaryInteger 
-```
-
 ## Properties
 
-### `temperature`
-
-The dew-point temperature for this instance.
+### `rawValue`
 
 ``` swift
-public var temperature: Temperature 
+public var rawValue: Temperature
 ```
 
-### `magnitude`
+## Methods
+
+### `calculate(for:at:)`
 
 ``` swift
-public var magnitude: Temperature.Magnitude 
-```
-
-## Operators
-
-### `==`
-
-``` swift
-public static func == (lhs: DewPoint, rhs: DewPoint) -> Bool 
-```
-
-### `<`
-
-``` swift
-public static func < (lhs: DewPoint, rhs: DewPoint) -> Bool 
-```
-
-### `-`
-
-``` swift
-public static func - (lhs: DewPoint, rhs: DewPoint) -> DewPoint 
-```
-
-### `+`
-
-``` swift
-public static func + (lhs: DewPoint, rhs: DewPoint) -> DewPoint 
-```
-
-### `*`
-
-``` swift
-public static func * (lhs: DewPoint, rhs: DewPoint) -> DewPoint 
-```
-
-### `*=`
-
-``` swift
-public static func *= (lhs: inout DewPoint, rhs: DewPoint) 
+public static func calculate(for temperature: Temperature, at humidity: RelativeHumidity)
+    -> Temperature
 ```

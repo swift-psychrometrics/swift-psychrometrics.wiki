@@ -25,6 +25,7 @@
   - [Divisible](./Divisible)
   - [NumericType](./NumericType)
   - [NumericWithUnitOfMeasure](./NumericWithUnitOfMeasure)
+  - [RawValueInitializable](./RawValueInitializable)
   - [UnitOfMeasure](./UnitOfMeasure)
 
 </details>

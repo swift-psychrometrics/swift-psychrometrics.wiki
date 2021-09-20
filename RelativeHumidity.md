@@ -1,6 +1,7 @@
 # RelativeHumidity
 
-Represents relative humidity as a percentage.
+Represents relative humidity as a percentage.  These are stored and initialized in their whole number state and you can access
+the decimal equivalent through the the `RelativeHumidity.fraction ` property.
 
 ``` swift
 public struct RelativeHumidity: Equatable 
@@ -14,9 +15,21 @@ let humidity = 50%
 
 ## Inheritance
 
-`AdditiveArithmetic`, `Comparable`, `Equatable`, `ExpressibleByFloatLiteral`, `ExpressibleByIntegerLiteral`, `Numeric`
+`Equatable`, [`NumericType`](./NumericType), [`RawValueInitializable`](./RawValueInitializable)
 
 ## Nested Type Aliases
+
+### `IntegerLiteralType`
+
+``` swift
+public typealias IntegerLiteralType = Double.IntegerLiteralType
+```
+
+### `FloatLiteralType`
+
+``` swift
+public typealias FloatLiteralType = Double.FloatLiteralType
+```
 
 ### `Magnitude`
 
@@ -37,24 +50,6 @@ public init(_ value: Double)
 #### Parameters
 
   - value: The percentage.
-
-### `init(integerLiteral:)`
-
-``` swift
-public init(integerLiteral value: Int) 
-```
-
-### `init(floatLiteral:)`
-
-``` swift
-public init(floatLiteral value: Double) 
-```
-
-### `init?(exactly:)`
-
-``` swift
-public init?<T>(exactly source: T) where T: BinaryInteger 
-```
 
 ### `init(temperature:dewPoint:)`
 
@@ -85,48 +80,4 @@ The relative humidity as a decimal.
 
 ``` swift
 public var fraction: Double 
-```
-
-### `zero`
-
-``` swift
-public static var zero: RelativeHumidity 
-```
-
-### `magnitude`
-
-``` swift
-public var magnitude: Double.Magnitude 
-```
-
-## Operators
-
-### `-`
-
-``` swift
-public static func - (lhs: RelativeHumidity, rhs: RelativeHumidity) -> RelativeHumidity 
-```
-
-### `+`
-
-``` swift
-public static func + (lhs: RelativeHumidity, rhs: RelativeHumidity) -> RelativeHumidity 
-```
-
-### `<`
-
-``` swift
-public static func < (lhs: RelativeHumidity, rhs: RelativeHumidity) -> Bool 
-```
-
-### `*`
-
-``` swift
-public static func * (lhs: RelativeHumidity, rhs: RelativeHumidity) -> RelativeHumidity 
-```
-
-### `*=`
-
-``` swift
-public static func *= (lhs: inout RelativeHumidity, rhs: RelativeHumidity) 
 ```

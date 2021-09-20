@@ -8,14 +8,26 @@ public struct WetBulb
 
 ## Inheritance
 
-`AdditiveArithmetic`, `Comparable`, `Equatable`, `ExpressibleByFloatLiteral`, `ExpressibleByIntegerLiteral`, `Numeric`
+[`NumericType`](./NumericType), [`RawValueInitializable`](./RawValueInitializable)
 
 ## Nested Type Aliases
+
+### `FloatLiteralType`
+
+``` swift
+public typealias FloatLiteralType = Temperature.FloatLiteralType
+```
 
 ### `Magnitude`
 
 ``` swift
 public typealias Magnitude = Temperature.Magnitude
+```
+
+### `IntegerLiteralType`
+
+``` swift
+public typealias IntegerLiteralType = Temperature.IntegerLiteralType
 ```
 
 ## Initializers
@@ -45,74 +57,10 @@ public init(temperature: Temperature, humidity: RelativeHumidity)
   - temperature: The temperature to calculate wet-bulb for.
   - humidity: The relative humidity.
 
-### `init(integerLiteral:)`
-
-``` swift
-public init(integerLiteral value: Int) 
-```
-
-### `init(floatLiteral:)`
-
-``` swift
-public init(floatLiteral value: Double) 
-```
-
-### `init?(exactly:)`
-
-``` swift
-public init?<T>(exactly source: T) where T: BinaryInteger 
-```
-
 ## Properties
 
-### `temperature`
-
-Access the calculated wet-bulb temperature.
+### `rawValue`
 
 ``` swift
-public var temperature: Temperature 
-```
-
-### `magnitude`
-
-``` swift
-public var magnitude: Temperature.Magnitude 
-```
-
-## Operators
-
-### `==`
-
-``` swift
-public static func == (lhs: WetBulb, rhs: WetBulb) -> Bool 
-```
-
-### `<`
-
-``` swift
-public static func < (lhs: WetBulb, rhs: WetBulb) -> Bool 
-```
-
-### `-`
-
-``` swift
-public static func - (lhs: WetBulb, rhs: WetBulb) -> WetBulb 
-```
-
-### `+`
-
-``` swift
-public static func + (lhs: WetBulb, rhs: WetBulb) -> WetBulb 
-```
-
-### `*`
-
-``` swift
-public static func * (lhs: WetBulb, rhs: WetBulb) -> WetBulb 
-```
-
-### `*=`
-
-``` swift
-public static func *= (lhs: inout WetBulb, rhs: WetBulb) 
+public var rawValue: Temperature
 ```

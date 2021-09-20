@@ -20,7 +20,8 @@
   - [Pressure](./Pressure):
     Represents / calculates pressure for different units.
   - [RelativeHumidity](./RelativeHumidity):
-    Represents relative humidity as a percentage.
+    Represents relative humidity as a percentage.  These are stored and initialized in their whole number state and you can access
+    the decimal equivalent through the the `RelativeHumidity.fraction ` property.
   - [SpecificHeat](./SpecificHeat):
     Represents / calculates the specific heat of water.
   - [Temperature](./Temperature):
@@ -32,6 +33,7 @@
 
   - [Divisible](./Divisible)
   - [NumericType](./NumericType)
+  - [RawValueInitializable](./RawValueInitializable)
   - [NumericWithUnitOfMeasure](./NumericWithUnitOfMeasure)
   - [UnitOfMeasure](./UnitOfMeasure)
   - [DefaultUnitRepresentable](./DefaultUnitRepresentable)
