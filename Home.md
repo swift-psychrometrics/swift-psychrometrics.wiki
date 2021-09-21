@@ -17,6 +17,7 @@
   - [ConditionEnvelope](./ConditionEnvelope)
   - [GrainsOfMoisture](./GrainsOfMoisture):
     Represents / calculates the grains of moisture for air.
+  - [HumidityRatio](./HumidityRatio)
   - [Length](./Length):
     Represents a unit of length in both SI and IP units.
   - [Pressure](./Pressure):
@@ -26,6 +27,8 @@
     the decimal equivalent through the the `RelativeHumidity.fraction ` property.
   - [SpecificHeat](./SpecificHeat):
     Represents / calculates the specific heat of water.
+  - [SpecificHumidity](./SpecificHumidity):
+    Represents the specific humidity of moist air.
   - [Temperature](./Temperature):
     Represents / calculates temperature in SI and IP units as well as scientific / absolute units.
   - [WetBulb](./WetBulb):
