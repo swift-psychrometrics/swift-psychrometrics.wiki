@@ -51,6 +51,22 @@ public init(_ value: Double, units: Unit = .default)
   - value: The raw value of the temperature.
   - units: The units for the raw value.
 
+### `init(enthalpy:ratio:)`
+
+Calculate the `Temperature` for the given enthalpy and humidity ratio.
+
+``` swift
+public init(
+    enthalpy: Enthalpy,
+    ratio humidityRatio: HumidityRatio
+  ) 
+```
+
+#### Parameters
+
+  - enthalpy: The enthalpy to solve the temperature for.
+  - humidityRatio: The humidity ration to solve the temperature for.
+
 ## Properties
 
 ### `rawValue`
@@ -184,10 +200,13 @@ public func dewPoint(humidity: RelativeHumidity) -> DewPoint
 
 ### `enthalpy(at:altitude:)`
 
-Calculates the enthalpy for the temperature at a given relative humidity and altitude.
+Calculates the `Enthalpy` for the temperature at a given relative humidity and altitude.
 
 ``` swift
-public func enthalpy(at humidity: RelativeHumidity, altitude: Length) -> Enthalpy 
+public func enthalpy(
+    at humidity: RelativeHumidity,
+    altitude: Length = .seaLevel
+  ) -> Enthalpy 
 ```
 
 #### Parameters
@@ -197,10 +216,13 @@ public func enthalpy(at humidity: RelativeHumidity, altitude: Length) -> Enthalp
 
 ### `enthalpy(at:pressure:)`
 
-Calculates the enthalpy for the temperature at a given relative humidity and pressure.
+Calculates the `Enthalpy` for the temperature at a given relative humidity and pressure.
 
 ``` swift
-public func enthalpy(at humidity: RelativeHumidity, pressure totalPressure: Pressure) -> Enthalpy
+public func enthalpy(
+    at humidity: RelativeHumidity,
+    pressure totalPressure: Pressure
+  ) -> Enthalpy 
 ```
 
 #### Parameters
