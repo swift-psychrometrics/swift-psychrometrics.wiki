@@ -8,15 +8,7 @@ public enum Unit: String, Equatable, Hashable, CaseIterable
 
 ## Inheritance
 
-`CaseIterable`, `Equatable`, `Hashable`, `String`, [`UnitOfMeasure`](./UnitOfMeasure)
-
-## Nested Type Aliases
-
-### `Container`
-
-``` swift
-public typealias Container = Pressure
-```
+`CaseIterable`, `Equatable`, `Hashable`, `String`
 
 ## Enumeration Cases
 

@@ -1,10 +1,13 @@
 # SpecificHumidity
 
-Represents the specific humidity of moist air.
+Represents the specific humidity of moist air, which is defined as the ratio of the mass of water vapor to the total
+mass of the moist air sample.
 
 ``` swift
 public struct SpecificHumidity 
 ```
+
+Often represented by the symbol `γ` in ASHRAE Fundamentals (2017).
 
 ## Initializers
 

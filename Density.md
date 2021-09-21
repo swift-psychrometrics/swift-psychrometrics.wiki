@@ -1,63 +1,57 @@
 # Density
 
-Represents / calculates the density of dry-air or water.
+Represents the mass per unit of volume.
 
 ``` swift
-public struct Density: Equatable 
+public struct Density<T> 
 ```
+
+Often represented by `ρ` in ASHRAE Fundamentals (2017)
 
 ## Inheritance
 
-`Equatable`
+[`RawNumericType`](./RawNumericType)
+
+## Nested Type Aliases
+
+### `IntegerLiteralType`
+
+``` swift
+public typealias IntegerLiteralType = Double.IntegerLiteralType
+```
+
+### `FloatLiteralType`
+
+``` swift
+public typealias FloatLiteralType = Double.FloatLiteralType
+```
+
+### `Magnitude`
+
+``` swift
+public typealias Magnitude = Double.Magnitude
+```
+
+## Initializers
+
+### `init(_:)`
+
+Create a new `Density` with the given raw value.
+
+``` swift
+public init(_ value: Double) 
+```
+
+#### Parameters
+
+  - value: The raw value of the density.
 
 ## Properties
 
 ### `rawValue`
 
-The calcuated value based on the input.
+The raw value of the density.
 
 ``` swift
-public var rawValue: Double 
+public var rawValue: Double
 ```
-
-## Methods
-
-### `dryAir(at:pressure:)`
-
-Create a new `Density` for dry-air given a temperature and pressure.
-
-``` swift
-public static func dryAir(
-    at temperature: Temperature, pressure: Pressure = .init(altitude: .seaLevel)
-  ) -> Density 
-```
-
-#### Parameters
-
-  - temperature: The temperature of the air.
-  - pressure: The pressure of the air.
-
-### `dryAir(at:altitude:)`
-
-Create a new `Density` for dry-air given a temperature and altitude.
-
-``` swift
-public static func dryAir(at temperature: Temperature, altitude: Length) -> Density 
-```
-
-#### Parameters
-
-  - temperature: The temperature of the air.
-  - altitude: The altitude of the air.
-
-### `water(at:)`
-
-Create a new `Density` for water given a temperature.
-
-``` swift
-public static func water(at temperature: Temperature) -> Density 
-```
-
-#### Parameters
-
-  - temperature: The temperature of the water.

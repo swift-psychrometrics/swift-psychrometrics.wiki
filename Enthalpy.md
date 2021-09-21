@@ -34,15 +34,31 @@ public typealias IntegerLiteralType = Double.IntegerLiteralType
 
 ### `init(_:)`
 
+Create a new `Enthalpy` for the given raw value.
+
 ``` swift
 public init(_ value: Double) 
 ```
 
-### `init(for:humidityRatio:)`
+#### Parameters
+
+  - value: The raw value for the enthalpy.
+
+### `init(for:ratio:)`
+
+Create a new `Enthalpy` for the given temperature and humidity ratio.
 
 ``` swift
-public init(for temperature: Temperature, humidityRatio: HumidityRatio) 
+public init(
+    for temperature: Temperature,
+    ratio humidityRatio: HumidityRatio
+  ) 
 ```
+
+#### Parameters
+
+  - temperature: The temperature to calculate the enthalpy for.
+  - humidityRatio: The humidity ratio to calculate the enthalpy for.
 
 ### `init(for:at:pressure:)`
 
@@ -52,7 +68,7 @@ Creates a new `Enthalpy` with the given temperature, humidity, and pressure.
 public init(
     for temperature: Temperature,
     at humidity: RelativeHumidity,
-    pressure: Pressure
+    pressure totalPressure: Pressure
   ) 
 ```
 
@@ -60,7 +76,7 @@ public init(
 
   - temperature: The temperature of the air.
   - humidity: The relative humidity of the air.
-  - pressure: The pressure of the air.
+  - totalPressure: The pressure of the air.
 
 ### `init(for:at:altitude:)`
 
@@ -103,39 +119,3 @@ public func humidityRatio(at temperature: Temperature) -> HumidityRatio
 #### Parameters
 
   - temperature: The dry bulb temperature of the air.
-
-### `specificVolume(for:humidityRatio:totalPressure:)`
-
-Calculate the specific volume for the given temperature, humidity ratio, and total pressure.
-
-``` swift
-public static func specificVolume(
-    for temperature: Temperature,
-    humidityRatio: HumidityRatio,
-    totalPressure: Pressure
-  ) -> Double 
-```
-
-#### Parameters
-
-  - temperature: The temperature.
-  - humidityRatio: The humidity ratio.
-  - totalPressure: The total pressure.
-
-### `specificVolume(for:at:altitude:)`
-
-Calculate the specific volume for the given temperature, humidity ratio, and total pressure.
-
-``` swift
-public static func specificVolume(
-    for temperature: Temperature,
-    at humidity: RelativeHumidity,
-    altitude: Length
-  ) -> Double 
-```
-
-#### Parameters
-
-  - temperature: The temperature.
-  - humidityRatio: The humidity ratio.
-  - totalPressure: The total pressure.

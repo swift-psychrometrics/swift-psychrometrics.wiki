@@ -1,14 +1,30 @@
 # Types
 
-  - [DensityUnit](./DensityUnit)
   - [Length.Unit](./Length_Unit):
     Represents unit of measure used in a `Length`.
   - [Pressure.Unit](./Pressure_Unit):
     Represents the different symbols / units of measure for `Pressure`.
   - [Temperature.Unit](./Temperature_Unit):
     Represents the units of measure for a `Temperature`.
+  - [Length](./Length):
+    Represents a unit of length in both SI and IP units.
+  - [Air](./Air):
+    Namespace for calculations that can work on dry air.
+  - [DryAir](./DryAir):
+    Namespace for calculations that can work on dry air.
+  - [MoistAir](./MoistAir):
+    Namespace for calculations that can work on moist air.
+  - [Water](./Water):
+    Namespace for calculations that can work on water.
+  - [Pressure](./Pressure):
+    Represents / calculates pressure for different units.
+  - [RelativeHumidity](./RelativeHumidity):
+    Represents relative humidity as a percentage.  These are stored and initialized in their whole number state and you can access
+    the decimal equivalent through the the `RelativeHumidity.fraction ` property.
+  - [Temperature](./Temperature):
+    Represents a temperature in SI and IP units as well as scientific / absolute units.
   - [Density](./Density):
-    Represents / calculates the density of dry-air or water.
+    Represents the mass per unit of volume.
   - [DewPoint](./DewPoint):
     Represents / calculates the dew-point.
   - [Enthalpy](./Enthalpy):
@@ -17,20 +33,15 @@
   - [ConditionEnvelope](./ConditionEnvelope)
   - [GrainsOfMoisture](./GrainsOfMoisture):
     Represents / calculates the grains of moisture for air.
-  - [HumidityRatio](./HumidityRatio)
-  - [Length](./Length):
-    Represents a unit of length in both SI and IP units.
-  - [Pressure](./Pressure):
-    Represents / calculates pressure for different units.
-  - [RelativeHumidity](./RelativeHumidity):
-    Represents relative humidity as a percentage.  These are stored and initialized in their whole number state and you can access
-    the decimal equivalent through the the `RelativeHumidity.fraction ` property.
+  - [HumidityRatio](./HumidityRatio):
+    Represents the humidity ratio (or mixing ratio) of a given moist air sample.
   - [SpecificHeat](./SpecificHeat):
     Represents / calculates the specific heat of water.
   - [SpecificHumidity](./SpecificHumidity):
-    Represents the specific humidity of moist air.
-  - [Temperature](./Temperature):
-    Represents / calculates temperature in SI and IP units as well as scientific / absolute units.
+    Represents the specific humidity of moist air, which is defined as the ratio of the mass of water vapor to the total
+    mass of the moist air sample.
+  - [SpecificVolume](./SpecificVolume):
+    Represents the specific volume of air for the conditions.  Currently only implemented as ft^3 / lb of dry air.
   - [WetBulb](./WetBulb):
     Represents / calculates the wet-bulb temperature for the given temperature and relative humidity.
 
@@ -58,6 +69,10 @@
     Represents a unit of measure for a container type.
   - [UnitOfMeasure](./UnitOfMeasure):
     Represents the default contract for the unit of measures for this library.
+
+# Global Typealiases
+
+  - [DensityOf](./DensityOf)
 
 # Global Functions
 

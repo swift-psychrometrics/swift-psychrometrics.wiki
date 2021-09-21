@@ -92,6 +92,14 @@ Constant for the mole weight of air.
 public static let moleWeightAir = 28.85
 ```
 
+### `moleWeightRatio`
+
+Constant for the ratio of the mole weight of water over the mole weight of air.
+
+``` swift
+public static let moleWeightRatio = (Self.moleWeightWater / Self.moleWeightAir)
+```
+
 ### `rawValue`
 
 The calculated grains per pound of air.
@@ -102,9 +110,11 @@ public var rawValue: Double
 
 ## Methods
 
-### `saturationHumidity(vaporPressure:ambientPressure:)`
+### `saturationHumidity(vaporPressure:totalPressure:)`
 
 ``` swift
-public static func saturationHumidity(vaporPressure: Pressure, ambientPressure: Pressure)
-    -> Double
+public static func saturationHumidity(
+    vaporPressure: Pressure,
+    totalPressure: Pressure
+  ) -> Double 
 ```

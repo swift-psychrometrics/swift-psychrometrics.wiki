@@ -33,19 +33,6 @@ public typealias Magnitude = Temperature.Magnitude
 
 ## Initializers
 
-### `init(temperature:humidity:)`
-
-Creates a new `DewPoint` for the given temperature and humidity.
-
-``` swift
-public init(temperature: Temperature, humidity: RelativeHumidity) 
-```
-
-#### Parameters
-
-  - temperature: The temperature.
-  - humidity: The relative humidity.
-
 ### `init(_:)`
 
 Creates a new `DewPoint` as the temperaure given.
@@ -58,28 +45,28 @@ public init(_ value: Temperature)
 
   - temperature: The dew-point temperature to set on the instance.
 
-## Properties
+### `init(for:at:)`
 
-### `rawValue`
-
-``` swift
-public var rawValue: Temperature
-```
-
-## Methods
-
-### `calculate(for:at:)`
-
-Calculate the dew-point temperature for the given temperature and humidity.
+Creates a new `DewPoint` for the given temperature and humidity.
 
 ``` swift
-public static func calculate(
+public init(
     for temperature: Temperature,
     at humidity: RelativeHumidity
-  ) -> Temperature 
+  ) 
 ```
 
 #### Parameters
 
-  - temperature: The dry-bulb temperature of the air.
-  - humidity: The relative humidity of the air.
+  - temperature: The temperature.
+  - humidity: The relative humidity.
+
+## Properties
+
+### `rawValue`
+
+The raw dew point temperature.
+
+``` swift
+public var rawValue: Temperature
+```

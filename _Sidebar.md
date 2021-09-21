@@ -1,23 +1,27 @@
 <details>
 <summary>Types</summary>
 
+  - [Air](./Air)
   - [Condition](./Condition)
   - [ConditionEnvelope](./ConditionEnvelope)
   - [Density](./Density)
-  - [DensityUnit](./DensityUnit)
   - [DewPoint](./DewPoint)
+  - [DryAir](./DryAir)
   - [Enthalpy](./Enthalpy)
   - [GrainsOfMoisture](./GrainsOfMoisture)
   - [HumidityRatio](./HumidityRatio)
   - [Length](./Length)
   - [Length.Unit](./Length.Unit)
+  - [MoistAir](./MoistAir)
   - [Pressure](./Pressure)
   - [Pressure.Unit](./Pressure.Unit)
   - [RelativeHumidity](./RelativeHumidity)
   - [SpecificHeat](./SpecificHeat)
   - [SpecificHumidity](./SpecificHumidity)
+  - [SpecificVolume](./SpecificVolume)
   - [Temperature](./Temperature)
   - [Temperature.Unit](./Temperature.Unit)
+  - [Water](./Water)
   - [WetBulb](./WetBulb)
 
 </details>
@@ -34,6 +38,13 @@
   - [RawNumericType](./RawNumericType)
   - [UnitOfMeasure](./UnitOfMeasure)
   - [UnitOfMeasureRepresentable](./UnitOfMeasureRepresentable)
+
+</details>
+
+<details>
+<summary>Global Typealiases</summary>
+
+  - [DensityOf](./DensityOf)
 
 </details>
 

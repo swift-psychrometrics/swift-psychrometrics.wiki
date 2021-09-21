@@ -1,6 +1,6 @@
 # Temperature
 
-Represents / calculates temperature in SI and IP units as well as scientific / absolute units.
+Represents a temperature in SI and IP units as well as scientific / absolute units.
 
 ``` swift
 public struct Temperature: Hashable 
@@ -40,19 +40,31 @@ public typealias Units = Unit
 
 ### `init(_:units:)`
 
+Create a new `Temperature` with the given raw value and units.
+
 ``` swift
 public init(_ value: Double, units: Unit = .default) 
 ```
 
+#### Parameters
+
+  - value: The raw value of the temperature.
+  - units: The units for the raw value.
+
 ## Properties
 
 ### `rawValue`
+
+The raw value set on the instance, this should typically not be used. You should access
+the value through the units that you need.
 
 ``` swift
 public private(set) var rawValue: Double
 ```
 
 ### `units`
+
+The units for the raw value of the instance.
 
 ``` swift
 public private(set) var units: Unit
@@ -91,57 +103,6 @@ public var rankine: Double
 ```
 
 ## Methods
-
-### `dewPoint(humidity:)`
-
-Calculate the `DewPoint` of our current value given the humidity.
-
-``` swift
-public func dewPoint(humidity: RelativeHumidity) -> DewPoint 
-```
-
-#### Parameters
-
-  - humidity: The relative humidity to use to calculate the dew-point.
-
-### `enthalpy(at:altitude:)`
-
-Calculates the enthalpy for the temperature at a given relative humidity and altitude.
-
-``` swift
-public func enthalpy(at humidity: RelativeHumidity, altitude: Length) -> Enthalpy 
-```
-
-#### Parameters
-
-  - humidity: The relative humidity of the air.
-  - altitude: The altitude of the air.
-
-### `enthalpy(at:pressure:)`
-
-Calculates the enthalpy for the temperature at a given relative humidity and pressure.
-
-``` swift
-public func enthalpy(at humidity: RelativeHumidity, pressure: Pressure) -> Enthalpy 
-```
-
-#### Parameters
-
-  - humidity: The relative humidity of the air.
-  - pressure: The pressure of the air.
-
-### `grains(humidity:altitude:)`
-
-Calculates the `GrainsOfMoisture` for the temperature at the given humidity and altitude.
-
-``` swift
-public func grains(humidity: RelativeHumidity, altitude: Length = .seaLevel) -> GrainsOfMoisture 
-```
-
-#### Parameters
-
-  - humidity: The relative humidity of the air.
-  - altitude: The altitude of the air.
 
 ### `celsius(_:)`
 
@@ -208,6 +169,57 @@ public static func atAltitude(_ altitude: Length) -> Temperature
 #### Parameters
 
   - altitude: The altitude to calculate the temperature.
+
+### `dewPoint(humidity:)`
+
+Calculate the `DewPoint` of our current value given the humidity.
+
+``` swift
+public func dewPoint(humidity: RelativeHumidity) -> DewPoint 
+```
+
+#### Parameters
+
+  - humidity: The relative humidity to use to calculate the dew-point.
+
+### `enthalpy(at:altitude:)`
+
+Calculates the enthalpy for the temperature at a given relative humidity and altitude.
+
+``` swift
+public func enthalpy(at humidity: RelativeHumidity, altitude: Length) -> Enthalpy 
+```
+
+#### Parameters
+
+  - humidity: The relative humidity of the air.
+  - altitude: The altitude of the air.
+
+### `enthalpy(at:pressure:)`
+
+Calculates the enthalpy for the temperature at a given relative humidity and pressure.
+
+``` swift
+public func enthalpy(at humidity: RelativeHumidity, pressure totalPressure: Pressure) -> Enthalpy
+```
+
+#### Parameters
+
+  - humidity: The relative humidity of the air.
+  - totalPressure: The pressure of the air.
+
+### `grains(humidity:altitude:)`
+
+Calculates the `GrainsOfMoisture` for the temperature at the given humidity and altitude.
+
+``` swift
+public func grains(humidity: RelativeHumidity, altitude: Length = .seaLevel) -> GrainsOfMoisture 
+```
+
+#### Parameters
+
+  - humidity: The relative humidity of the air.
+  - altitude: The altitude of the air.
 
 ### `wetBulb(at:)`
 
