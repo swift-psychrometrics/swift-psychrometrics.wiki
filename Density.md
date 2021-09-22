@@ -10,7 +10,7 @@ Often represented by `ρ` in ASHRAE Fundamentals (2017)
 
 ## Inheritance
 
-[`RawNumericType`](./RawNumericType)
+[`NumberWithUnitOfMeasure`](./NumberWithUnitOfMeasure)
 
 ## Nested Type Aliases
 
@@ -32,19 +32,26 @@ public typealias FloatLiteralType = Double.FloatLiteralType
 public typealias Magnitude = Double.Magnitude
 ```
 
+### `Units`
+
+``` swift
+public typealias Units = DensityUnits
+```
+
 ## Initializers
 
-### `init(_:)`
+### `init(_:units:)`
 
 Create a new `Density` with the given raw value.
 
 ``` swift
-public init(_ value: Double) 
+public init(_ value: Double, units: DensityUnits = .default) 
 ```
 
 #### Parameters
 
   - value: The raw value of the density.
+  - units: The unit of measure for the raw value.
 
 ## Properties
 
@@ -53,5 +60,21 @@ public init(_ value: Double)
 The raw value of the density.
 
 ``` swift
-public var rawValue: Double
+public private(set) var rawValue: Double
+```
+
+### `units`
+
+The units of the raw value.
+
+``` swift
+public private(set) var units: DensityUnits
+```
+
+## Methods
+
+### `keyPath(for:)`
+
+``` swift
+public static func keyPath(for units: DensityUnits) -> WritableKeyPath<Density<T>, Double> 
 ```

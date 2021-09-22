@@ -9,6 +9,30 @@ public struct SpecificHumidity
 
 Often represented by the symbol `γ` in ASHRAE Fundamentals (2017).
 
+## Inheritance
+
+[`RawNumericType`](./RawNumericType)
+
+## Nested Type Aliases
+
+### `IntegerLiteralType`
+
+``` swift
+public typealias IntegerLiteralType = Double.IntegerLiteralType
+```
+
+### `FloatLiteralType`
+
+``` swift
+public typealias FloatLiteralType = Double.FloatLiteralType
+```
+
+### `Magnitude`
+
+``` swift
+public typealias Magnitude = Double.Magnitude
+```
+
 ## Initializers
 
 ### `init(_:)`

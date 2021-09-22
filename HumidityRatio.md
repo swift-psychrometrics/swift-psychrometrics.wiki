@@ -39,12 +39,26 @@ public typealias Magnitude = Double.Magnitude
 
 ## Initializers
 
-### `init(enthalpy:temperature:)`
+### `init(dewPoint:pressure:units:)`
+
+``` swift
+public init(
+    dewPoint: DewPoint,
+    pressure totalPressure: Pressure,
+    units: PsychrometricEnvironment.Units? = nil
+  ) 
+```
+
+### `init(enthalpy:dryBulb:units:)`
 
 Calculate the `HumidityRatio` for the given enthalpy and temperature.
 
 ``` swift
-public init(enthalpy: Enthalpy, temperature: Temperature) 
+public init(
+    enthalpy: EnthalpyOf<MoistAir>,
+    dryBulb temperature: Temperature,
+    units: PsychrometricEnvironment.Units? = nil
+  ) 
 ```
 
 #### Parameters
@@ -82,7 +96,7 @@ public init(
 
 ### `init(totalPressure:partialPressure:)`
 
-The  humidity ratio of the air for the given total pressure and partial pressure.
+The  humidity ratio of the air for the given total pressure and partial pressure. (vapor pressure)
 
 ``` swift
 public init(
@@ -96,20 +110,20 @@ public init(
   - totalPressure: The total pressure of the air.
   - partialPressure: The partial pressure of the air.
 
-### `init(for:totalPressure:)`
+### `init(for:pressure:)`
 
-The  humidity ratio of the air for the given total pressure and partial pressure.
+The  humidity ratio of the air for the given dry bulb temperature and total pressure.
 
 ``` swift
 public init(
     for temperature: Temperature,
-    totalPressure: Pressure
+    pressure totalPressure: Pressure
   ) 
 ```
 
 #### Parameters
 
-  - temperature: The temperature of the air.
+  - temperature: The dry bulb temperature of the air.
   - totalPressure: The total pressure of the air.
 
 ### `init(for:at:pressure:)`
@@ -148,7 +162,21 @@ public init(
   - humidity: The humidity of the air.
   - altitude: The altitude of the air.
 
-### `init(dryBulb:wetBulb:pressure:)`
+### `init(specificHumidity:)`
+
+Create a new `HumidityRatio` from the given specific humidity.
+
+``` swift
+public init(specificHumidity: SpecificHumidity) 
+```
+
+**Reference**:  ASHRAE Handbook - Fundamentals (2017) ch. 1 eqn 9b (solved for humidity ratio)
+
+#### Parameters
+
+  - specificHumidity: The specific humidity.
+
+### `init(dryBulb:wetBulb:pressure:units:)`
 
 Create a new `HumidityRatio` for the given dry bulb temperature, wet bulb temperature and pressure.
 
@@ -156,7 +184,8 @@ Create a new `HumidityRatio` for the given dry bulb temperature, wet bulb temper
 public init(
     dryBulb: Temperature,
     wetBulb: WetBulb,
-    pressure: Pressure
+    pressure: Pressure,
+    units: PsychrometricEnvironment.Units? = nil
   ) 
 ```
 

@@ -1,6 +1,6 @@
 # Pressure.Unit
 
-Represents the different symbols / units of measure for `Pressure`.
+Represents the units of measure for `Pressure`.
 
 ``` swift
 public enum Unit: String, Equatable, Hashable, CaseIterable 
@@ -15,43 +15,43 @@ public enum Unit: String, Equatable, Hashable, CaseIterable
 ### `atmosphere`
 
 ``` swift
-case atmosphere
+case atmosphere = "atm"
 ```
 
 ### `bar`
 
 ``` swift
-case bar
+case bar = "bar"
 ```
 
 ### `inchesWater`
 
 ``` swift
-case inchesWater
+case inchesWater = "inH2O"
 ```
 
 ### `millibar`
 
 ``` swift
-case millibar
+case millibar = "mb"
 ```
 
 ### `pascals`
 
 ``` swift
-case pascals
+case pascals = "Pa"
 ```
 
 ### `psi`
 
 ``` swift
-case psi
+case psi = "psi"
 ```
 
 ### `torr`
 
 ``` swift
-case torr
+case torr = "torr"
 ```
 
 ## Properties

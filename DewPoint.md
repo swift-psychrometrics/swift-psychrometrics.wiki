@@ -45,20 +45,40 @@ public init(_ value: Temperature)
 
   - temperature: The dew-point temperature to set on the instance.
 
-### `init(for:at:)`
+### `init(dryBulb:vaporPressure:)`
 
-Creates a new `DewPoint` for the given temperature and humidity.
+Create a new `DewPoint` from the given dry bulb temperature and vapor pressure.
 
 ``` swift
 public init(
-    for temperature: Temperature,
+    dryBulb temperature: Temperature,
+    vaporPressure pressure: Pressure
+  ) 
+```
+
+**Reference**: ASHRAE Handbook - Fundamentals (2017) ch. 1 eqn. 5 and 6
+
+> 
+
+#### Parameters
+
+  - temperature: The dry bulb temperature.
+  - pressure: The partial pressure of water vapor in moist air.
+
+### `init(for:at:)`
+
+Creates a new `DewPoint` for the given dry bulb temperature and humidity.
+
+``` swift
+public init(
+    for dryBulb: Temperature,
     at humidity: RelativeHumidity
   ) 
 ```
 
 #### Parameters
 
-  - temperature: The temperature.
+  - dryBulb: The temperature.
   - humidity: The relative humidity.
 
 ## Properties
@@ -69,4 +89,10 @@ The raw dew point temperature.
 
 ``` swift
 public var rawValue: Temperature
+```
+
+### `temperature`
+
+``` swift
+public var temperature: Temperature 
 ```

@@ -1,18 +1,24 @@
 # PsychrometricEnvironment.Units
 
+Represents unit of measure used in calculations \[SI\] or \[IP\].
+
 ``` swift
-public enum Units 
+public enum Units: String, CaseIterable 
 ```
+
+## Inheritance
+
+`CaseIterable`, `String`
 
 ## Enumeration Cases
 
-### `imperial`
+### `metric`
 
 ``` swift
 case metric, imperial
 ```
 
-### `metric`
+### `imperial`
 
 ``` swift
 case metric, imperial

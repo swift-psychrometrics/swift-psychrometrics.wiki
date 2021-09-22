@@ -51,14 +51,15 @@ public init(_ value: Double, units: Unit = .default)
   - value: The raw value of the temperature.
   - units: The units for the raw value.
 
-### `init(enthalpy:ratio:)`
+### `init(enthalpy:ratio:units:)`
 
-Calculate the `Temperature` for the given enthalpy and humidity ratio.
+Calculate the dry bulb`Temperature` for the given enthalpy and humidity ratio.
 
 ``` swift
 public init(
-    enthalpy: Enthalpy,
-    ratio humidityRatio: HumidityRatio
+    enthalpy: EnthalpyOf<MoistAir>,
+    ratio humidityRatio: HumidityRatio,
+    units: PsychrometricEnvironment.Units? = nil
   ) 
 ```
 
@@ -66,6 +67,53 @@ public init(
 
   - enthalpy: The enthalpy to solve the temperature for.
   - humidityRatio: The humidity ration to solve the temperature for.
+  - units: The units to solve for, if not supplied then this will default to `Core.environment` units.
+
+### `init(volume:ratio:pressure:units:)`
+
+Create a new dry bulb `Temperature` for the given specific volume, humidity ratio, and total pressure.
+
+``` swift
+public init(
+    volume specificVolume: SpecificVolumeOf<MoistAir>,
+    ratio humidityRatio: HumidityRatio,
+    pressure totalPressure: Pressure,
+    units: PsychrometricEnvironment.Units? = nil
+  ) 
+```
+
+**Reference**:
+ASHRAE - Fundamentals (2017) ch. 1 eq 26 rearranged to solve for dry bulb temperature.
+
+#### Parameters
+
+  - specificVolume: The specific volume of the moist air sample, this should be in the same unit of measure as the result we are calculating for.
+  - humidityRatio: The humidity ratio.
+  - totalPressure: The total pressure of the air sample.
+  - units: The unit of measure to solve the dry-bulb temperature for, if not supplied then we will use `Core.environment` value.
+
+### `init(volume:ratio:altitude:units:)`
+
+Create a new dry bulb `Temperature` for the given specific volume, humidity ratio, and altitude.
+
+``` swift
+public init(
+    volume specificVolume: SpecificVolumeOf<MoistAir>,
+    ratio humidityRatio: HumidityRatio,
+    altitude: Length,
+    units: PsychrometricEnvironment.Units? = nil
+  ) 
+```
+
+**Reference**:
+ASHRAE - Fundamentals (2017) ch. 1 eq 26 rearranged to solve for dry bulb temperature.
+
+#### Parameters
+
+  - specificVolume: The specific volume of the moist air sample, this should be in the same unit of measure as the result we are calculating for.
+  - humidityRatio: The humidity ratio.
+  - altitude: The altitude of the air sample.
+  - units: The unit of measure to solve the dry-bulb temperature for, if not supplied then we will use `Core.environment` value.
 
 ## Properties
 
@@ -198,37 +246,55 @@ public func dewPoint(humidity: RelativeHumidity) -> DewPoint
 
   - humidity: The relative humidity to use to calculate the dew-point.
 
-### `enthalpy(at:altitude:)`
+### `enthalpy(at:altitude:units:)`
 
-Calculates the `Enthalpy` for the temperature at a given relative humidity and altitude.
+Calculates the `Enthalpy` of `MoistAir` for the temperature at a given relative humidity and altitude.
 
 ``` swift
 public func enthalpy(
     at humidity: RelativeHumidity,
-    altitude: Length = .seaLevel
-  ) -> Enthalpy 
+    altitude: Length = .seaLevel,
+    units: PsychrometricEnvironment.Units? = nil
+  ) -> EnthalpyOf<MoistAir> 
 ```
 
 #### Parameters
 
   - humidity: The relative humidity of the air.
   - altitude: The altitude of the air.
+  - units: The units to solve for, if not supplied then this will default to `Core.environment` units.
 
-### `enthalpy(at:pressure:)`
+### `enthalpy(at:pressure:units:)`
 
-Calculates the `Enthalpy` for the temperature at a given relative humidity and pressure.
+Calculates the `Enthalpy` of `MoistAir`  for the temperature at a given relative humidity and pressure.
 
 ``` swift
 public func enthalpy(
     at humidity: RelativeHumidity,
-    pressure totalPressure: Pressure
-  ) -> Enthalpy 
+    pressure totalPressure: Pressure,
+    units: PsychrometricEnvironment.Units? = nil
+  ) -> EnthalpyOf<MoistAir> 
 ```
 
 #### Parameters
 
   - humidity: The relative humidity of the air.
   - totalPressure: The pressure of the air.
+  - units: The units to solve for, if not supplied then this will default to `Core.environment` units.
+
+### `enthalpy(units:)`
+
+Calculates the `Enthalpy` of `DryAir`  for the temperature.
+
+``` swift
+public func enthalpy(
+    units: PsychrometricEnvironment.Units? = nil
+  ) -> EnthalpyOf<DryAir> 
+```
+
+#### Parameters
+
+  - units: The units to solve for, if not supplied then this will default to `Core.environment` units.
 
 ### `grains(humidity:altitude:)`
 

@@ -1,5 +1,9 @@
 # totalDeliveredHeat(\_:\_:airflow:)
 
 ``` swift
-public func totalDeliveredHeat(_ lhs: Enthalpy, _ rhs: Enthalpy, airflow cfm: Double) -> Double 
+public func totalDeliveredHeat(
+  _ lhs: EnthalpyOf<MoistAir>,
+  _ rhs: EnthalpyOf<MoistAir>,
+  airflow cfm: Double
+) -> Double 
 ```

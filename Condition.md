@@ -39,5 +39,5 @@ public var altitude: Length
 ### `enthalpy`
 
 ``` swift
-public var enthalpy: Enthalpy 
+public var enthalpy: EnthalpyOf<MoistAir> 
 ```

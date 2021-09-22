@@ -64,6 +64,24 @@ public init(temperature: Temperature, dewPoint: Temperature)
   - temperature: The dry bulb temperature.
   - dewPoint: The dew-point temperature.
 
+### `init(dryBulb:pressure:units:)`
+
+Calculates the relative humidity based on the dry-bulb temperature and dew-point temperatures.
+
+``` swift
+public init(
+    dryBulb temperature: Temperature,
+    pressure partialPressure: Pressure,
+    units: PsychrometricEnvironment.Units? = nil
+  ) 
+```
+
+#### Parameters
+
+  - temperature: The dry bulb temperature.
+  - partialPressure: The partial pressure (vapor pressure).
+  - units: The units of measure, if not supplied then this defaults to `Core.environment` units.
+
 ## Properties
 
 ### `rawValue`
