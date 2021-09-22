@@ -65,3 +65,9 @@ public init(temperature: Temperature, humidity: RelativeHumidity)
 ``` swift
 public var rawValue: Temperature
 ```
+
+### `temperature`
+
+``` swift
+public var temperature: Temperature 
+```

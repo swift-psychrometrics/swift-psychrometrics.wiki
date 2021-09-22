@@ -9,6 +9,10 @@ public struct HumidityRatio: Equatable
 Defined as the ratio of the mass of water vapor to the mass of dry air in the sample and is often represented
 by the symbol `W` in the ASHRAE Fundamentals (2017).
 
+This value can not be negative, so it will be set to `PsychrometricEnvironment.minimumHumidityRatio` if
+initialized with a value that's out of range.  For methods that use a humidity ratio they should check that the humidity ratio
+is valid by calling `HumidityRatio.ensureHumidityRatio(_:)`.
+
 ## Inheritance
 
 `Equatable`, [`RawNumericType`](./RawNumericType)
@@ -76,14 +80,14 @@ public init(
   - waterMass: The mass of the water in the air.
   - dryAirMass: The mass of the dry air.
 
-### `init(for:with:)`
+### `init(totalPressure:partialPressure:)`
 
 The  humidity ratio of the air for the given total pressure and partial pressure.
 
 ``` swift
 public init(
-    for totalPressure: Pressure,
-    with partialPressure: Pressure
+    totalPressure: Pressure,
+    partialPressure: Pressure
   ) 
 ```
 
@@ -91,6 +95,22 @@ public init(
 
   - totalPressure: The total pressure of the air.
   - partialPressure: The partial pressure of the air.
+
+### `init(for:totalPressure:)`
+
+The  humidity ratio of the air for the given total pressure and partial pressure.
+
+``` swift
+public init(
+    for temperature: Temperature,
+    totalPressure: Pressure
+  ) 
+```
+
+#### Parameters
+
+  - temperature: The temperature of the air.
+  - totalPressure: The total pressure of the air.
 
 ### `init(for:at:pressure:)`
 
@@ -128,6 +148,24 @@ public init(
   - humidity: The humidity of the air.
   - altitude: The altitude of the air.
 
+### `init(dryBulb:wetBulb:pressure:)`
+
+Create a new `HumidityRatio` for the given dry bulb temperature, wet bulb temperature and pressure.
+
+``` swift
+public init(
+    dryBulb: Temperature,
+    wetBulb: WetBulb,
+    pressure: Pressure
+  ) 
+```
+
+#### Parameters
+
+  - dryBulb: The dry bulb temperature.
+  - wetBulb: The wet bulb temperature.
+  - pressure: The total pressure.
+
 ## Properties
 
 ### `moleWeightWater`
@@ -160,4 +198,12 @@ The raw humidity ratio.
 
 ``` swift
 public var rawValue: Double
+```
+
+## Methods
+
+### `ensureHumidityRatio(_:)`
+
+``` swift
+public static func ensureHumidityRatio(_ ratio: HumidityRatio) -> HumidityRatio 
 ```
