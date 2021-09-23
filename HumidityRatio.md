@@ -41,6 +41,8 @@ public typealias Magnitude = Double.Magnitude
 
 ### `init(dewPoint:pressure:units:)`
 
+Create a new `HumidityRatio` for the given dew point temperature and atmospheric pressure.
+
 ``` swift
 public init(
     dewPoint: DewPoint,
@@ -48,6 +50,12 @@ public init(
     units: PsychrometricEnvironment.Units? = nil
   ) 
 ```
+
+#### Parameters
+
+  - dewPoint: The dew point temperature.
+  - totalPressure: The total atmospheric pressure
+  - units: The units to solve for, if not supplied then `Core.environment` units will be used.
 
 ### `init(enthalpy:dryBulb:units:)`
 

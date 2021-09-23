@@ -47,6 +47,8 @@ public init(_ value: Temperature)
 
 ### `init(dryBulb:ratio:pressure:units:)`
 
+Create a new `DewPoint` for the given dry bulb temperature, humidity ratio, and atmospheric pressure.
+
 ``` swift
 public init(
     dryBulb temperature: Temperature,
@@ -55,6 +57,13 @@ public init(
     units: PsychrometricEnvironment.Units? = nil
   ) 
 ```
+
+#### Parameters
+
+  - temperature: The dry bulb temperature.
+  - humidityRatio: The humidity ratio.
+  - totalPressure: The atmospheric pressure.
+  - units: The units to solve for, if not supplied then `Core.environment` units will be used.
 
 ### `init(dryBulb:vaporPressure:)`
 
