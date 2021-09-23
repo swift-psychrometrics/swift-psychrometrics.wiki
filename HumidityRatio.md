@@ -102,14 +102,15 @@ public init(
   - waterMass: The mass of the water in the air.
   - dryAirMass: The mass of the dry air.
 
-### `init(totalPressure:partialPressure:)`
+### `init(totalPressure:partialPressure:units:)`
 
 The  humidity ratio of the air for the given total pressure and partial pressure. (vapor pressure)
 
 ``` swift
 public init(
     totalPressure: Pressure,
-    partialPressure: Pressure
+    partialPressure: Pressure,
+    units: PsychrometricEnvironment.Units? = nil
   ) 
 ```
 
@@ -118,14 +119,15 @@ public init(
   - totalPressure: The total pressure of the air.
   - partialPressure: The partial pressure of the air.
 
-### `init(for:pressure:)`
+### `init(for:pressure:units:)`
 
 The  humidity ratio of the air for the given dry bulb temperature and total pressure.
 
 ``` swift
 public init(
     for temperature: Temperature,
-    pressure totalPressure: Pressure
+    pressure totalPressure: Pressure,
+    units: PsychrometricEnvironment.Units? = nil
   ) 
 ```
 
@@ -134,7 +136,7 @@ public init(
   - temperature: The dry bulb temperature of the air.
   - totalPressure: The total pressure of the air.
 
-### `init(for:at:pressure:)`
+### `init(for:at:pressure:units:)`
 
 The humidity ratio of the air for the given temperature, humidity, and pressure.
 
@@ -142,7 +144,8 @@ The humidity ratio of the air for the given temperature, humidity, and pressure.
 public init(
     for temperature: Temperature,
     at humidity: RelativeHumidity,
-    pressure totalPressure: Pressure
+    pressure totalPressure: Pressure,
+    units: PsychrometricEnvironment.Units? = nil
   ) 
 ```
 
@@ -152,7 +155,7 @@ public init(
   - humidity: The humidity of the air.
   - totalPressure: The pressure of the air.
 
-### `init(for:at:altitude:)`
+### `init(for:at:altitude:units:)`
 
 The humidity ratio of the air for the given temperature, humidity, and altitude.
 
@@ -160,7 +163,8 @@ The humidity ratio of the air for the given temperature, humidity, and altitude.
 public init(
     for temperature: Temperature,
     at humidity: RelativeHumidity,
-    altitude: Length
+    altitude: Length,
+    units: PsychrometricEnvironment.Units? = nil
   ) 
 ```
 

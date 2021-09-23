@@ -12,13 +12,13 @@ public enum Units: String, CaseIterable
 
 ## Enumeration Cases
 
-### `metric`
+### `imperial`
 
 ``` swift
 case metric, imperial
 ```
 
-### `imperial`
+### `metric`
 
 ``` swift
 case metric, imperial

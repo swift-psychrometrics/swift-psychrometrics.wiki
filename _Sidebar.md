@@ -14,6 +14,7 @@
   - [HumidityRatio](./HumidityRatio)
   - [Length](./Length)
   - [Length.Unit](./Length.Unit)
+  - [MaxIterationError](./MaxIterationError)
   - [MoistAir](./MoistAir)
   - [Pressure](./Pressure)
   - [Pressure.Unit](./Pressure.Unit)
@@ -65,6 +66,7 @@
 <details>
 <summary>Global Functions</summary>
 
+  - [XCTApproximatelyEqual(\_:\_:tolerance:message:file:line:)](./XCTApproximatelyEqual\(____tolerance_message_file_line_\))
   - [totalDeliveredHeat(\_:\_:airflow:)](./totalDeliveredHeat\(____airflow_\))
   - [totalDeliveredHeat(\_:airflow:)](./totalDeliveredHeat\(__airflow_\))
   - [totalDeliveredHeat(supply:return:airflow:)](./totalDeliveredHeat\(supply_return_airflow_\))

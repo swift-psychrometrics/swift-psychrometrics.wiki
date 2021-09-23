@@ -101,6 +101,17 @@ public init(
   - dryBulb: The temperature.
   - humidity: The relative humidity.
 
+### `init(dryBulb:wetBulb:pressure:units:)`
+
+``` swift
+public init(
+    dryBulb temperature: Temperature,
+    wetBulb: WetBulb,
+    pressure: Pressure,
+    units: PsychrometricEnvironment.Units? = nil
+  ) 
+```
+
 ## Properties
 
 ### `rawValue`

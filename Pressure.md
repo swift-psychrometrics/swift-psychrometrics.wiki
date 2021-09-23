@@ -181,7 +181,9 @@ public static func saturationPressure(
   ) -> Pressure 
 ```
 
-Often defined / denoted as pws, in the ASHRAE Fundamentels (2017)
+Often defined / denoted as `pws`, in the ASHRAE Fundamentels (2017).  These calculations often
+do not line up exactly to the tables published in ASHRAE Fundamentals, they are mostly within the
+300 ppm tolerance set forth in the book, however they drift further at very high and very low temperature.
 
 > 
 

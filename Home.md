@@ -14,6 +14,7 @@
   - [SpecificVolumeUnits](./SpecificVolumeUnits)
   - [Length](./Length):
     Represents a unit of length in both SI and IP units.
+  - [MaxIterationError](./MaxIterationError)
   - [Air](./Air):
     Namespace for calculations that can work on dry air.
   - [DryAir](./DryAir):
@@ -87,6 +88,7 @@
   - [totalDeliveredHeat(\_:​\_:​airflow:​)](./totalDeliveredHeat\(____airflow_\))
   - [totalDeliveredHeat(\_:​airflow:​)](./totalDeliveredHeat\(__airflow_\))
   - [totalDeliveredHeat(supply:​return:​airflow:​)](./totalDeliveredHeat\(supply_return_airflow_\))
+  - [XCTApproximatelyEqual(\_:​\_:​tolerance:​message:​file:​line:​)](./XCTApproximatelyEqual\(____tolerance_message_file_line_\))
 
 # Global Variables
 

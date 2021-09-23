@@ -33,6 +33,17 @@ public typealias IntegerLiteralType = Temperature.IntegerLiteralType
 
 ## Initializers
 
+### `init(dryBulb:ratio:pressure:units:)`
+
+``` swift
+public init(
+    dryBulb temperature: Temperature,
+    ratio humidityRatio: HumidityRatio,
+    pressure totalPressure: Pressure,
+    units: PsychrometricEnvironment.Units? = nil
+  ) throws 
+```
+
 ### `init(_:)`
 
 Create a new `WetBulb` for the given temperature.

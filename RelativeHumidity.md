@@ -82,6 +82,27 @@ public init(
   - partialPressure: The partial pressure (vapor pressure).
   - units: The units of measure, if not supplied then this defaults to `Core.environment` units.
 
+### `init(dryBulb:vaporPressure:units:)`
+
+``` swift
+public init(
+    dryBulb temperature: Temperature,
+    vaporPressure: Pressure,
+    units: PsychrometricEnvironment.Units? = nil
+  ) 
+```
+
+### `init(dryBulb:ratio:pressure:units:)`
+
+``` swift
+public init(
+    dryBulb temperature: Temperature,
+    ratio humidityRatio: HumidityRatio,
+    pressure totalPressure: Pressure,
+    units: PsychrometricEnvironment.Units? = nil
+  ) 
+```
+
 ## Properties
 
 ### `rawValue`
