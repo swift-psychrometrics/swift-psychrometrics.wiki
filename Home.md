@@ -89,6 +89,7 @@
   - [totalDeliveredHeat(\_:​airflow:​)](./totalDeliveredHeat\(__airflow_\))
   - [totalDeliveredHeat(supply:​return:​airflow:​)](./totalDeliveredHeat\(supply_return_airflow_\))
   - [XCTApproximatelyEqual(\_:​\_:​tolerance:​message:​file:​line:​)](./XCTApproximatelyEqual\(____tolerance_message_file_line_\))
+  - [XCTApproximatelyEqual(\_:​\_:​tolerance:​message:​file:​line:​)](./XCTApproximatelyEqual\(____tolerance_message_file_line_\))
 
 # Global Variables
 

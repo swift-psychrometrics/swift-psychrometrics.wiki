@@ -152,24 +152,6 @@ public var torr: Double
 
 ## Methods
 
-### `partialPressure(for:at:units:)`
-
-Calculates the partial pressure of air for the given temperature and humidity.
-
-``` swift
-public static func partialPressure(
-    for temperature: Temperature,
-    at humidity: RelativeHumidity,
-    units: PsychrometricEnvironment.Units? = nil
-  ) -> Pressure 
-```
-
-#### Parameters
-
-  - temperature: The temperature of the air.
-  - humidity: The relative humidity of the air.
-  - units: The unit of measure to solve the pressure for, if not supplied then will default to `Core.environment` units.
-
 ### `saturationPressure(at:units:)`
 
 Calculate the saturation pressure of air at a given temperature.
@@ -207,6 +189,24 @@ public static func saturationPressureDerivative(
 #### Parameters
 
   - temperature: The temperature to calculate the saturation pressure of.
+  - units: The unit of measure to solve the pressure for, if not supplied then will default to `Core.environment` units.
+
+### `vaporPressure(for:at:units:)`
+
+Calculates the partial pressure of air for the given temperature and humidity.
+
+``` swift
+public static func vaporPressure(
+    for temperature: Temperature,
+    at humidity: RelativeHumidity,
+    units: PsychrometricEnvironment.Units? = nil
+  ) -> Pressure 
+```
+
+#### Parameters
+
+  - temperature: The temperature of the air.
+  - humidity: The relative humidity of the air.
   - units: The unit of measure to solve the pressure for, if not supplied then will default to `Core.environment` units.
 
 ### `atmosphere(_:)`
@@ -303,6 +303,7 @@ public static func keyPath(for units: Unit) -> WritableKeyPath<Pressure, Double>
 
 ``` swift
 public func dewPoint(
-    dryBulb temperature: Temperature, units: PsychrometricEnvironment.Units? = nil
+    dryBulb temperature: Temperature,
+    units: PsychrometricEnvironment.Units? = nil
   ) -> DewPoint 
 ```

@@ -308,15 +308,3 @@ public func grains(humidity: RelativeHumidity, altitude: Length = .seaLevel) -> 
 
   - humidity: The relative humidity of the air.
   - altitude: The altitude of the air.
-
-### `wetBulb(at:)`
-
-Calculate the wet-bulb temperature for the given relative humidity.
-
-``` swift
-public func wetBulb(at humidity: RelativeHumidity) -> WetBulb 
-```
-
-#### Parameters
-
-  - humidity: The relative humidity.

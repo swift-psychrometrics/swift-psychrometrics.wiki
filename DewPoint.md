@@ -65,14 +65,15 @@ public init(
   - totalPressure: The atmospheric pressure.
   - units: The units to solve for, if not supplied then `Core.environment` units will be used.
 
-### `init(dryBulb:vaporPressure:)`
+### `init(dryBulb:vaporPressure:units:)`
 
 Create a new `DewPoint` from the given dry bulb temperature and vapor pressure.
 
 ``` swift
 public init(
     dryBulb temperature: Temperature,
-    vaporPressure pressure: Pressure
+    vaporPressure pressure: Pressure,
+    units: PsychrometricEnvironment.Units? = nil
   ) 
 ```
 
