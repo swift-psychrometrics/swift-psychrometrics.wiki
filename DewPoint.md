@@ -45,6 +45,17 @@ public init(_ value: Temperature)
 
   - temperature: The dew-point temperature to set on the instance.
 
+### `init(dryBulb:ratio:pressure:units:)`
+
+``` swift
+public init(
+    dryBulb temperature: Temperature,
+    ratio humidityRatio: HumidityRatio,
+    pressure totalPressure: Pressure,
+    units: PsychrometricEnvironment.Units? = nil
+  ) 
+```
+
 ### `init(dryBulb:vaporPressure:)`
 
 Create a new `DewPoint` from the given dry bulb temperature and vapor pressure.

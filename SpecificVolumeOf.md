@@ -1,5 +1,5 @@
 # SpecificVolumeOf
 
 ``` swift
-public typealias SpecificVolumeOf<T> = SpecificVolume2<T>
+public typealias SpecificVolumeOf<T> = SpecificVolume<T>
 ```

@@ -47,8 +47,7 @@
     Represents the specific humidity of moist air, which is defined as the ratio of the mass of water vapor to the total
     mass of the moist air sample.
   - [SpecificVolume](./SpecificVolume):
-    Represents the specific volume of air for the conditions.  Currently only implemented as ft^3 / lb of dry air.
-  - [SpecificVolume2](./SpecificVolume2)
+    Represents the specific volume of air for the conditions.
   - [WetBulb](./WetBulb):
     Represents / calculates the wet-bulb temperature for the given temperature and relative humidity.
 

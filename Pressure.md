@@ -62,14 +62,15 @@ public init(
 public init(_ value: Double = 0, units: Unit = .default) 
 ```
 
-### `init(ratio:pressure:)`
+### `init(ratio:pressure:units:)`
 
 Create a new vapor `Pressure` for the given humidity ratio and total pressure.
 
 ``` swift
 public init(
     ratio humidityRatio: HumidityRatio,
-    pressure totalPressure: Pressure
+    pressure totalPressure: Pressure,
+    units: PsychrometricEnvironment.Units? = nil
   ) 
 ```
 
@@ -77,6 +78,7 @@ public init(
 
   - humidityRatio: The humidity ratio
   - totalPressure: The total pressure.
+  - units: The units of measure, if not supplied this will default to `Core.environment` units.
 
 ## Properties
 

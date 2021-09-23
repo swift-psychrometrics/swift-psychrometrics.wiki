@@ -67,3 +67,11 @@ public static var `default`: Self = .psi
 ``` swift
 public var symbol: String 
 ```
+
+## Methods
+
+### `` `for`(_:) ``
+
+``` swift
+public static func `for`(_ units: PsychrometricEnvironment.Units) -> Self 
+```
