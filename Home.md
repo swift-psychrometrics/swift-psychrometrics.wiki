@@ -11,6 +11,7 @@
   - [DensityUnits](./DensityUnits):
     The units of measure for a `Density` type.
   - [EnthalpyUnits](./EnthalpyUnits)
+  - [SpecificHumidity.Units](./SpecificHumidity_Units)
   - [SpecificVolumeUnits](./SpecificVolumeUnits)
   - [Length](./Length):
     Represents a unit of length in both SI and IP units.
@@ -33,16 +34,16 @@
   - [Density](./Density):
     Represents the mass per unit of volume.
   - [DewPointType](./DewPointType):
-    Represents / calculates the dew-point.
+    A namespace for a dew-point temperature type.
   - [Enthalpy](./Enthalpy)
-  - [Condition](./Condition)
-  - [ConditionEnvelope](./ConditionEnvelope)
   - [PressureEnvelope](./PressureEnvelope)
   - [TemperatureEnvelope](./TemperatureEnvelope)
   - [GrainsOfMoisture](./GrainsOfMoisture):
     Represents / calculates the grains of moisture for air.
   - [HumidityRatio](./HumidityRatio):
     Represents the humidity ratio (or mixing ratio) of a given moist air sample.
+  - [Psychrometrics](./Psychrometrics):
+    Calculate the psychrometric properties of an air sample.
   - [SaturationPressureType](./SaturationPressureType)
   - [SpecificHeat](./SpecificHeat):
     Represents / calculates the specific heat of water.
@@ -79,7 +80,8 @@
 # Global Typealiases
 
   - [DensityOf](./DensityOf)
-  - [DewPoint](./DewPoint)
+  - [DewPoint](./DewPoint):
+    Represents a dew-point temperature.
   - [EnthalpyOf](./EnthalpyOf)
   - [SaturationPressure](./SaturationPressure)
   - [SpecificVolumeOf](./SpecificVolumeOf)
@@ -88,16 +90,8 @@
 
 # Global Functions
 
-  - [totalDeliveredHeat(\_:​\_:​airflow:​)](./totalDeliveredHeat\(____airflow_\))
-  - [totalDeliveredHeat(\_:​airflow:​)](./totalDeliveredHeat\(__airflow_\))
-  - [totalDeliveredHeat(supply:​return:​airflow:​)](./totalDeliveredHeat\(supply_return_airflow_\))
   - [XCTApproximatelyEqual(\_:​\_:​tolerance:​message:​file:​line:​)](./XCTApproximatelyEqual\(____tolerance_message_file_line_\))
   - [XCTApproximatelyEqual(\_:​\_:​tolerance:​message:​file:​line:​)](./XCTApproximatelyEqual\(____tolerance_message_file_line_\))
-
-# Global Variables
-
-  - [environment](./environment):
-    The default  global environment settings.
 
 # Operators
 

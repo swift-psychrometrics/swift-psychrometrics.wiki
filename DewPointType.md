@@ -1,6 +1,6 @@
 # DewPointType
 
-Represents / calculates the dew-point.
+A namespace for a dew-point temperature type.
 
 ``` swift
 public struct DewPointType 

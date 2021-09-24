@@ -2,8 +2,6 @@
 <summary>Types</summary>
 
   - [Air](./Air)
-  - [Condition](./Condition)
-  - [ConditionEnvelope](./ConditionEnvelope)
   - [Density](./Density)
   - [DensityUnits](./DensityUnits)
   - [DewPointType](./DewPointType)
@@ -20,10 +18,12 @@
   - [PressureEnvelope](./PressureEnvelope)
   - [PsychrometricEnvironment](./PsychrometricEnvironment)
   - [PsychrometricEnvironment.Units](./PsychrometricEnvironment.Units)
+  - [Psychrometrics](./Psychrometrics)
   - [RelativeHumidity](./RelativeHumidity)
   - [SaturationPressureType](./SaturationPressureType)
   - [SpecificHeat](./SpecificHeat)
   - [SpecificHumidity](./SpecificHumidity)
+  - [SpecificHumidity.Units](./SpecificHumidity.Units)
   - [SpecificVolume](./SpecificVolume)
   - [SpecificVolumeUnits](./SpecificVolumeUnits)
   - [Temperature](./Temperature)
@@ -62,19 +62,9 @@
 </details>
 
 <details>
-<summary>Global Variables</summary>
-
-  - [environment](./environment)
-
-</details>
-
-<details>
 <summary>Global Functions</summary>
 
   - [XCTApproximatelyEqual(\_:\_:tolerance:message:file:line:)](./XCTApproximatelyEqual\(____tolerance_message_file_line_\))
-  - [totalDeliveredHeat(\_:\_:airflow:)](./totalDeliveredHeat\(____airflow_\))
-  - [totalDeliveredHeat(\_:airflow:)](./totalDeliveredHeat\(__airflow_\))
-  - [totalDeliveredHeat(supply:return:airflow:)](./totalDeliveredHeat\(supply_return_airflow_\))
 
 </details>
 

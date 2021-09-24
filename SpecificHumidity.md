@@ -11,7 +11,7 @@ Often represented by the symbol `γ` in ASHRAE Fundamentals (2017).
 
 ## Inheritance
 
-[`RawNumericType`](./RawNumericType)
+[`NumberWithUnitOfMeasure`](./NumberWithUnitOfMeasure)
 
 ## Nested Type Aliases
 
@@ -35,26 +35,27 @@ public typealias Magnitude = Double.Magnitude
 
 ## Initializers
 
-### `init(_:)`
+### `init(_:units:)`
 
 Create a new `SpecificHumidity` with the given raw value.
 
 ``` swift
-public init(_ value: Double) 
+public init(_ value: Double, units: Units) 
 ```
 
 #### Parameters
 
   - value: The specific humidity value.
 
-### `init(water:dryAir:)`
+### `init(water:dryAir:units:)`
 
 Calculate the specific humidity for the given mass of water and mass of dry air.
 
 ``` swift
 public init(
     water waterMass: Double,
-    dryAir dryAirMass: Double
+    dryAir dryAirMass: Double,
+    units: PsychrometricEnvironment.Units? = nil
   ) 
 ```
 
@@ -63,13 +64,14 @@ public init(
   - waterMass: The mass of the water content.
   - dryAirMass: The mass of the dry air content.
 
-### `init(ratio:)`
+### `init(ratio:units:)`
 
 Calculate the specific humidity for the given humidity ratio.
 
 ``` swift
 public init(
-    ratio: HumidityRatio
+    ratio: HumidityRatio,
+    units: PsychrometricEnvironment.Units? = nil
   ) 
 ```
 
@@ -77,7 +79,7 @@ public init(
 
   - ratio: The humidity ratio.
 
-### `init(for:with:at:)`
+### `init(for:with:at:units:)`
 
 Calculate the specific humidity for the given temperature, humidity, and pressure.
 
@@ -85,7 +87,8 @@ Calculate the specific humidity for the given temperature, humidity, and pressur
 public init(
     for temperature: Temperature,
     with humidity: RelativeHumidity,
-    at totalPressure: Pressure
+    at totalPressure: Pressure,
+    units: PsychrometricEnvironment.Units? = nil
   ) 
 ```
 
@@ -95,7 +98,7 @@ public init(
   - humidity: The humidity of the air.
   - totalPressure: The pressure of the air.
 
-### `init(for:with:at:)`
+### `init(for:with:at:units:)`
 
 Calculate the specific humidity for the given temperature, humidity, and altitude.
 
@@ -103,7 +106,8 @@ Calculate the specific humidity for the given temperature, humidity, and altitud
 public init(
     for temperature: Temperature,
     with humidity: RelativeHumidity,
-    at altitude: Length
+    at altitude: Length,
+    units: PsychrometricEnvironment.Units? = nil
   ) 
 ```
 
@@ -120,5 +124,19 @@ public init(
 The raw value for the given conditions.
 
 ``` swift
-public var rawValue: Double
+public private(set) var rawValue: Double
+```
+
+### `units`
+
+``` swift
+public private(set) var units: Units
+```
+
+## Methods
+
+### `keyPath(for:)`
+
+``` swift
+public static func keyPath(for units: Units) -> WritableKeyPath<SpecificHumidity, Double> 
 ```

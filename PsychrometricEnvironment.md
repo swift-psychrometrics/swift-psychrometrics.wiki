@@ -38,6 +38,14 @@ The unit of measure.
 public var units: Units = .imperial
 ```
 
+### `shared`
+
+The default  global environment settings.
+
+``` swift
+public static var shared 
+```
+
 ## Methods
 
 ### `freezingPointOfWater(for:)`
@@ -45,7 +53,7 @@ public var units: Units = .imperial
 Returns the freezing point of water for the given units.
 
 ``` swift
-public func freezingPointOfWater(for units: Units) -> Temperature 
+public static func freezingPointOfWater(for units: Units) -> Temperature 
 ```
 
 #### Parameters
@@ -57,7 +65,7 @@ public func freezingPointOfWater(for units: Units) -> Temperature
 Returns the triple point of water for the given units.
 
 ``` swift
-public func triplePointOfWater(for units: Units) -> Temperature 
+public static func triplePointOfWater(for units: Units) -> Temperature 
 ```
 
 #### Parameters
@@ -69,7 +77,7 @@ public func triplePointOfWater(for units: Units) -> Temperature
 Returns the temperature bounds for calculating saturation pressures for the given units.
 
 ``` swift
-public func pressureBounds(for units: Units) -> (low: Temperature, high: Temperature) 
+public static func pressureBounds(for units: Units) -> (low: Temperature, high: Temperature) 
 ```
 
 #### Parameters

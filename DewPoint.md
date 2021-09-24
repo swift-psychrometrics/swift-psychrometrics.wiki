@@ -33,6 +33,23 @@ public init(
   ) 
 ```
 
+### `init(dryBulb:humidity:units:)`
+
+Creates a new `DewPoint` for the given dry bulb temperature and humidity.
+
+``` swift
+public init(
+    dryBulb temperature: Temperature,
+    humidity relativeHumidity: RelativeHumidity,
+    units: PsychrometricEnvironment.Units? = nil
+  ) 
+```
+
+#### Parameters
+
+  - temperature: The dry bulb temperature.
+  - relativeHumidity: The relative humidity.
+
 ### `init(dryBulb:vaporPressure:units:)`
 
 Create a new `DewPoint` from the given dry bulb temperature and vapor pressure.
@@ -45,27 +62,9 @@ public init(
   ) 
 ```
 
-**Reference**: ASHRAE Handbook - Fundamentals (2017) ch. 1 eqn. 5 and 6
-
-> 
+**Reference**: ASHRAE Handbook - Fundamentals (2017) ch. 1 eqn. 37 and 38
 
 #### Parameters
 
   - temperature: The dry bulb temperature.
   - pressure: The partial pressure of water vapor in moist air.
-
-### `init(for:at:)`
-
-Creates a new `DewPoint` for the given dry bulb temperature and humidity.
-
-``` swift
-public init(
-    for dryBulb: Temperature,
-    at humidity: RelativeHumidity
-  ) 
-```
-
-#### Parameters
-
-  - dryBulb: The temperature.
-  - humidity: The relative humidity.

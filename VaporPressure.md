@@ -20,14 +20,14 @@ public init(
   - totalPressure: The total pressure.
   - units: The units of measure, if not supplied this will default to `Core.environment` units.
 
-### `init(for:at:units:)`
+### `init(dryBulb:humidity:units:)`
 
 Calculates the partial pressure of air for the given temperature and humidity.
 
 ``` swift
 public init(
-    for temperature: Temperature,
-    at humidity: RelativeHumidity,
+    dryBulb temperature: Temperature,
+    humidity relativeHumidity: RelativeHumidity,
     units: PsychrometricEnvironment.Units? = nil
   ) 
 ```
@@ -35,5 +35,5 @@ public init(
 #### Parameters
 
   - temperature: The temperature of the air.
-  - humidity: The relative humidity of the air.
+  - relativeHumidity: The relative humidity of the air.
   - units: The unit of measure to solve the pressure for, if not supplied then will default to `Core.environment` units.

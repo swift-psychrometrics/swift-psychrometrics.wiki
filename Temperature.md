@@ -222,12 +222,15 @@ public static func rankine(_ value: Double) -> Temperature
 public static func keyPath(for units: Unit) -> WritableKeyPath<Temperature, Double> 
 ```
 
-### `atAltitude(_:)`
+### `atAltitude(_:units:)`
 
 Create a `Temperature` as a function of the given altitude.
 
 ``` swift
-public static func atAltitude(_ altitude: Length) -> Temperature 
+public static func atAltitude(
+    _ altitude: Length,
+    units: PsychrometricEnvironment.Units? = nil
+  ) -> Temperature 
 ```
 
 #### Parameters

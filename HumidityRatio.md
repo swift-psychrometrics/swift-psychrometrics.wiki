@@ -155,13 +155,13 @@ public init(
   - totalPressure: The total pressure of the air.
   - saturationPressure: The saturation of the air.
 
-### `init(for:pressure:units:)`
+### `init(dryBulb:pressure:units:)`
 
 The  humidity ratio of the air for the given dry bulb temperature and total pressure.
 
 ``` swift
 public init(
-    for temperature: Temperature,
+    dryBulb temperature: Temperature,
     pressure totalPressure: Pressure,
     units: PsychrometricEnvironment.Units? = nil
   ) 
@@ -172,14 +172,14 @@ public init(
   - temperature: The dry bulb temperature of the air.
   - totalPressure: The total pressure of the air.
 
-### `init(for:at:pressure:units:)`
+### `init(dryBulb:humidity:pressure:units:)`
 
 The humidity ratio of the air for the given temperature, humidity, and pressure.
 
 ``` swift
 public init(
-    for temperature: Temperature,
-    at humidity: RelativeHumidity,
+    dryBulb temperature: Temperature,
+    humidity: RelativeHumidity,
     pressure totalPressure: Pressure,
     units: PsychrometricEnvironment.Units? = nil
   ) 
@@ -191,14 +191,14 @@ public init(
   - humidity: The humidity of the air.
   - totalPressure: The pressure of the air.
 
-### `init(for:at:altitude:units:)`
+### `init(dryBulb:humidity:altitude:units:)`
 
 The humidity ratio of the air for the given temperature, humidity, and altitude.
 
 ``` swift
 public init(
-    for temperature: Temperature,
-    at humidity: RelativeHumidity,
+    dryBulb temperature: Temperature,
+    humidity: RelativeHumidity,
     altitude: Length,
     units: PsychrometricEnvironment.Units? = nil
   ) 
