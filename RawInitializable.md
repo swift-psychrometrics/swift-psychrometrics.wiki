@@ -1,6 +1,6 @@
 # RawInitializable
 
-A raw representable type that has a non-fallable initializer.
+A raw representable type that has a non-failable initializer.
 
 ``` swift
 public protocol RawInitializable: RawRepresentable 

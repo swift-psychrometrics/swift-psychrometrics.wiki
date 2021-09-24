@@ -45,7 +45,7 @@ Create a new `Length` with the given value and units.
 ``` swift
 public init(
     _ value: Double = 0,
-    units: Unit = .default
+    units: Unit
   ) 
 ```
 

@@ -38,14 +38,16 @@ case rankine = "°R"
 
 ## Properties
 
-### `` `default` ``
-
-``` swift
-public static var `default`: Self = .fahrenheit
-```
-
 ### `symbol`
 
 ``` swift
 public var symbol: String 
+```
+
+## Methods
+
+### `defaultFor(units:)`
+
+``` swift
+public static func defaultFor(units: PsychrometricEnvironment.Units) -> Self 
 ```

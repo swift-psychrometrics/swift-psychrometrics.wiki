@@ -14,7 +14,6 @@
   - [SpecificVolumeUnits](./SpecificVolumeUnits)
   - [Length](./Length):
     Represents a unit of length in both SI and IP units.
-  - [MaxIterationError](./MaxIterationError)
   - [Air](./Air):
     Namespace for calculations that can work on dry air.
   - [DryAir](./DryAir):
@@ -33,15 +32,18 @@
     Represents a temperature in SI and IP units as well as scientific / absolute units.
   - [Density](./Density):
     Represents the mass per unit of volume.
-  - [DewPoint](./DewPoint):
+  - [DewPointType](./DewPointType):
     Represents / calculates the dew-point.
   - [Enthalpy](./Enthalpy)
   - [Condition](./Condition)
   - [ConditionEnvelope](./ConditionEnvelope)
+  - [PressureEnvelope](./PressureEnvelope)
+  - [TemperatureEnvelope](./TemperatureEnvelope)
   - [GrainsOfMoisture](./GrainsOfMoisture):
     Represents / calculates the grains of moisture for air.
   - [HumidityRatio](./HumidityRatio):
     Represents the humidity ratio (or mixing ratio) of a given moist air sample.
+  - [SaturationPressureType](./SaturationPressureType)
   - [SpecificHeat](./SpecificHeat):
     Represents / calculates the specific heat of water.
   - [SpecificHumidity](./SpecificHumidity):
@@ -49,13 +51,12 @@
     mass of the moist air sample.
   - [SpecificVolume](./SpecificVolume):
     Represents the specific volume of air for the conditions.
-  - [WetBulb](./WetBulb):
-    Represents / calculates the wet-bulb temperature for the given temperature and relative humidity.
+  - [VaporPressureType](./VaporPressureType)
+  - [WetBulbType](./WetBulbType):
+    // Represents / calculates the wet-bulb temperature for the given temperature and relative humidity.
 
 # Protocols
 
-  - [DefaultRepresentable](./DefaultRepresentable):
-    Represents a type that can give a default value for itself.
   - [Divisible](./Divisible):
     A type that supports division.
   - [NumericType](./NumericType):
@@ -71,17 +72,19 @@
   - [NumberWithUnitOfMeasure](./NumberWithUnitOfMeasure):
     Represents a type that is `NumericWithUnitOfMeasureRepresentable` and `RawInitializable`.
   - [RawInitializable](./RawInitializable):
-    A raw representable type that has a non-fallable initializer.
-  - [UnitOfMeasureRepresentable](./UnitOfMeasureRepresentable):
-    Represents a unit of measure for a container type.
+    A raw representable type that has a non-failable initializer.
   - [UnitOfMeasure](./UnitOfMeasure):
     Represents the default contract for the unit of measures for this library.
 
 # Global Typealiases
 
   - [DensityOf](./DensityOf)
+  - [DewPoint](./DewPoint)
   - [EnthalpyOf](./EnthalpyOf)
+  - [SaturationPressure](./SaturationPressure)
   - [SpecificVolumeOf](./SpecificVolumeOf)
+  - [VaporPressure](./VaporPressure)
+  - [WetBulb](./WetBulb)
 
 # Global Functions
 
@@ -99,3 +102,10 @@
 # Operators
 
   - [%](./%25)
+
+# Extensions
+
+  - [DewPoint](./DewPoint)
+  - [SaturationPressure](./SaturationPressure)
+  - [VaporPressure](./VaporPressure)
+  - [WetBulb](./WetBulb)

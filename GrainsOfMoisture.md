@@ -110,11 +110,11 @@ public var rawValue: Double
 
 ## Methods
 
-### `saturationHumidity(vaporPressure:totalPressure:)`
+### `saturationHumidity(saturationPressure:totalPressure:)`
 
 ``` swift
 public static func saturationHumidity(
-    vaporPressure: Pressure,
+    saturationPressure: SaturationPressure,
     totalPressure: Pressure
   ) -> Double 
 ```

@@ -24,10 +24,10 @@ case poundsPerCubicFoot
 case kilogramPerCubicMeter
 ```
 
-## Properties
+## Methods
 
-### `` `default` ``
+### `defaultFor(units:)`
 
 ``` swift
-public static var `default`: Self = .poundsPerCubicFoot
+public static func defaultFor(units: PsychrometricEnvironment.Units) -> Self 
 ```

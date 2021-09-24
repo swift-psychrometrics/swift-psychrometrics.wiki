@@ -38,16 +38,18 @@ case inches = "in"
 
 ## Properties
 
-### `` `default` ``
-
-``` swift
-public static var `default`: Self = .feet
-```
-
 ### `symbol`
 
 The symbol string for the unit of length.
 
 ``` swift
 public var symbol: String 
+```
+
+## Methods
+
+### `defaultFor(units:)`
+
+``` swift
+public static func defaultFor(units: PsychrometricEnvironment.Units) -> Length.Unit 
 ```

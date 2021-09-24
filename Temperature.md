@@ -43,7 +43,7 @@ public typealias Units = Unit
 Create a new `Temperature` with the given raw value and units.
 
 ``` swift
-public init(_ value: Double, units: Unit = .default) 
+public init(_ value: Double, units: Unit) 
 ```
 
 #### Parameters

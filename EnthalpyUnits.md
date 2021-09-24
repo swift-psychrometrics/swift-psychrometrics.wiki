@@ -22,10 +22,10 @@ case btuPerPound
 case joulePerKilogram
 ```
 
-## Properties
+## Methods
 
-### `` `default` ``
+### `defaultFor(units:)`
 
 ``` swift
-public static var `default`: Self = .btuPerPound
+public static func defaultFor(units: PsychrometricEnvironment.Units) -> Self 
 ```

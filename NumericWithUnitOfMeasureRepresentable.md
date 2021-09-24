@@ -110,7 +110,7 @@ public static func == (lhs: Self, rhs: Self) -> Bool
 ### Units
 
 ``` swift
-associatedtype Units: UnitOfMeasureRepresentable
+associatedtype Units: UnitOfMeasure
 ```
 
 ### Number

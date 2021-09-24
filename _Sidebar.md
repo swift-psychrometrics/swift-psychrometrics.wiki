@@ -6,7 +6,7 @@
   - [ConditionEnvelope](./ConditionEnvelope)
   - [Density](./Density)
   - [DensityUnits](./DensityUnits)
-  - [DewPoint](./DewPoint)
+  - [DewPointType](./DewPointType)
   - [DryAir](./DryAir)
   - [Enthalpy](./Enthalpy)
   - [EnthalpyUnits](./EnthalpyUnits)
@@ -14,28 +14,30 @@
   - [HumidityRatio](./HumidityRatio)
   - [Length](./Length)
   - [Length.Unit](./Length.Unit)
-  - [MaxIterationError](./MaxIterationError)
   - [MoistAir](./MoistAir)
   - [Pressure](./Pressure)
   - [Pressure.Unit](./Pressure.Unit)
+  - [PressureEnvelope](./PressureEnvelope)
   - [PsychrometricEnvironment](./PsychrometricEnvironment)
   - [PsychrometricEnvironment.Units](./PsychrometricEnvironment.Units)
   - [RelativeHumidity](./RelativeHumidity)
+  - [SaturationPressureType](./SaturationPressureType)
   - [SpecificHeat](./SpecificHeat)
   - [SpecificHumidity](./SpecificHumidity)
   - [SpecificVolume](./SpecificVolume)
   - [SpecificVolumeUnits](./SpecificVolumeUnits)
   - [Temperature](./Temperature)
   - [Temperature.Unit](./Temperature.Unit)
+  - [TemperatureEnvelope](./TemperatureEnvelope)
+  - [VaporPressureType](./VaporPressureType)
   - [Water](./Water)
-  - [WetBulb](./WetBulb)
+  - [WetBulbType](./WetBulbType)
 
 </details>
 
 <details>
 <summary>Protocols</summary>
 
-  - [DefaultRepresentable](./DefaultRepresentable)
   - [Divisible](./Divisible)
   - [NumberWithUnitOfMeasure](./NumberWithUnitOfMeasure)
   - [NumericType](./NumericType)
@@ -43,7 +45,6 @@
   - [RawInitializable](./RawInitializable)
   - [RawNumericType](./RawNumericType)
   - [UnitOfMeasure](./UnitOfMeasure)
-  - [UnitOfMeasureRepresentable](./UnitOfMeasureRepresentable)
 
 </details>
 
@@ -51,8 +52,12 @@
 <summary>Global Typealiases</summary>
 
   - [DensityOf](./DensityOf)
+  - [DewPoint](./DewPoint)
   - [EnthalpyOf](./EnthalpyOf)
+  - [SaturationPressure](./SaturationPressure)
   - [SpecificVolumeOf](./SpecificVolumeOf)
+  - [VaporPressure](./VaporPressure)
+  - [WetBulb](./WetBulb)
 
 </details>
 
@@ -77,5 +82,15 @@
 <summary>Operators</summary>
 
   - [%](./%25)
+
+</details>
+
+<details>
+<summary>Extensions</summary>
+
+  - [DewPoint](./DewPoint)
+  - [SaturationPressure](./SaturationPressure)
+  - [VaporPressure](./VaporPressure)
+  - [WetBulb](./WetBulb)
 
 </details>

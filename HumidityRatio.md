@@ -74,6 +74,25 @@ public init(
   - enthalpy: The enthalpy of the air.
   - temperature: The dry bulb temperature of the air.
 
+### `init(dryBulb:wetBulb:pressure:units:)`
+
+Create a new `HumidityRatio` for the given dry bulb temperature, wet bulb temperature and pressure.
+
+``` swift
+public init(
+    dryBulb: Temperature,
+    wetBulb: WetBulb,
+    pressure: Pressure,
+    units: PsychrometricEnvironment.Units? = nil
+  ) 
+```
+
+#### Parameters
+
+  - dryBulb: The dry bulb temperature.
+  - wetBulb: The wet bulb temperature.
+  - pressure: The total pressure.
+
 ### `init(_:)`
 
 Create a new `HumidityRatio` with the given raw value.
@@ -102,14 +121,14 @@ public init(
   - waterMass: The mass of the water in the air.
   - dryAirMass: The mass of the dry air.
 
-### `init(totalPressure:partialPressure:units:)`
+### `init(totalPressure:vaporPressure:units:)`
 
-The  humidity ratio of the air for the given total pressure and partial pressure. (vapor pressure)
+The  humidity ratio of the air for the given total pressure and vapor pressure.
 
 ``` swift
 public init(
     totalPressure: Pressure,
-    partialPressure: Pressure,
+    vaporPressure: VaporPressure,
     units: PsychrometricEnvironment.Units? = nil
   ) 
 ```
@@ -117,7 +136,24 @@ public init(
 #### Parameters
 
   - totalPressure: The total pressure of the air.
-  - partialPressure: The partial pressure of the air.
+  - vaporPressure: The partial pressure of the air.
+
+### `init(totalPressure:saturationPressure:units:)`
+
+The  humidity ratio of the air for the given total pressure and saturation pressure.
+
+``` swift
+public init(
+    totalPressure: Pressure,
+    saturationPressure: SaturationPressure,
+    units: PsychrometricEnvironment.Units? = nil
+  ) 
+```
+
+#### Parameters
+
+  - totalPressure: The total pressure of the air.
+  - saturationPressure: The saturation of the air.
 
 ### `init(for:pressure:units:)`
 
@@ -187,25 +223,6 @@ public init(specificHumidity: SpecificHumidity)
 #### Parameters
 
   - specificHumidity: The specific humidity.
-
-### `init(dryBulb:wetBulb:pressure:units:)`
-
-Create a new `HumidityRatio` for the given dry bulb temperature, wet bulb temperature and pressure.
-
-``` swift
-public init(
-    dryBulb: Temperature,
-    wetBulb: WetBulb,
-    pressure: Pressure,
-    units: PsychrometricEnvironment.Units? = nil
-  ) 
-```
-
-#### Parameters
-
-  - dryBulb: The dry bulb temperature.
-  - wetBulb: The wet bulb temperature.
-  - pressure: The total pressure.
 
 ## Properties
 

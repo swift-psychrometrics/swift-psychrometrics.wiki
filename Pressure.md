@@ -38,6 +38,12 @@ public typealias Units = Unit
 
 ## Initializers
 
+### `init(_:units:)`
+
+``` swift
+public init(_ value: Double, units: Unit) 
+```
+
 ### `init(altitude:units:)`
 
 Create a new `Pressure` for the given altitude.
@@ -55,30 +61,6 @@ public init(
 
   - altitude: The altitude to calculate the pressure.
   - units: The unit of measure to solve the pressure for, if not supplied then will default to `Core.environment` units.
-
-### `init(_:units:)`
-
-``` swift
-public init(_ value: Double = 0, units: Unit = .default) 
-```
-
-### `init(ratio:pressure:units:)`
-
-Create a new vapor `Pressure` for the given humidity ratio and total pressure.
-
-``` swift
-public init(
-    ratio humidityRatio: HumidityRatio,
-    pressure totalPressure: Pressure,
-    units: PsychrometricEnvironment.Units? = nil
-  ) 
-```
-
-#### Parameters
-
-  - humidityRatio: The humidity ratio
-  - totalPressure: The total pressure.
-  - units: The units of measure, if not supplied this will default to `Core.environment` units.
 
 ## Properties
 
@@ -151,63 +133,6 @@ public var torr: Double
 ```
 
 ## Methods
-
-### `saturationPressure(at:units:)`
-
-Calculate the saturation pressure of air at a given temperature.
-
-``` swift
-public static func saturationPressure(
-    at temperature: Temperature,
-    units: PsychrometricEnvironment.Units? = nil
-  ) -> Pressure 
-```
-
-Often defined / denoted as `pws`, in the ASHRAE Fundamentels (2017).  These calculations often
-do not line up exactly to the tables published in ASHRAE Fundamentals, they are mostly within the
-300 ppm tolerance set forth in the book, however they drift further at very high and very low temperature.
-
-> 
-
-#### Parameters
-
-  - temperature: The temperature to calculate the saturation pressure of.
-  - units: The unit of measure to solve the pressure for, if not supplied then will default to `Core.environment` units.
-
-### `saturationPressureDerivative(at:units:)`
-
-Helper to calculate the saturation pressure derivative of air at a given temperature.  This is the reverse of
-saturation pressure.
-
-``` swift
-public static func saturationPressureDerivative(
-    at temperature: Temperature,
-    units: PsychrometricEnvironment.Units? = nil
-  ) -> Pressure 
-```
-
-#### Parameters
-
-  - temperature: The temperature to calculate the saturation pressure of.
-  - units: The unit of measure to solve the pressure for, if not supplied then will default to `Core.environment` units.
-
-### `vaporPressure(for:at:units:)`
-
-Calculates the partial pressure of air for the given temperature and humidity.
-
-``` swift
-public static func vaporPressure(
-    for temperature: Temperature,
-    at humidity: RelativeHumidity,
-    units: PsychrometricEnvironment.Units? = nil
-  ) -> Pressure 
-```
-
-#### Parameters
-
-  - temperature: The temperature of the air.
-  - humidity: The relative humidity of the air.
-  - units: The unit of measure to solve the pressure for, if not supplied then will default to `Core.environment` units.
 
 ### `atmosphere(_:)`
 
@@ -297,13 +222,4 @@ public static func torr(_ value: Double) -> Pressure
 
 ``` swift
 public static func keyPath(for units: Unit) -> WritableKeyPath<Pressure, Double> 
-```
-
-### `dewPoint(dryBulb:units:)`
-
-``` swift
-public func dewPoint(
-    dryBulb temperature: Temperature,
-    units: PsychrometricEnvironment.Units? = nil
-  ) -> DewPoint 
 ```

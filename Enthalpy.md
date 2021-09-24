@@ -41,7 +41,7 @@ public typealias Units = EnthalpyUnits
 Create a new `Enthalpy` for the given raw value.
 
 ``` swift
-public init(_ value: Double, units: EnthalpyUnits = .default) 
+public init(_ value: Double, units: EnthalpyUnits) 
 ```
 
 #### Parameters

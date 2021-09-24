@@ -22,10 +22,10 @@ case cubicFeetPerPound
 case cubicMeterPerKilogram
 ```
 
-## Properties
+## Methods
 
-### `` `default` ``
+### `defaultFor(units:)`
 
 ``` swift
-public static var `default`: Self = .cubicFeetPerPound
+public static func defaultFor(units: PsychrometricEnvironment.Units) -> Self 
 ```

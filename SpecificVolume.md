@@ -43,7 +43,7 @@ public typealias Units = SpecificVolumeUnits
 ### `init(_:units:)`
 
 ``` swift
-public init(_ value: Double, units: SpecificVolumeUnits = .default) 
+public init(_ value: Double, units: SpecificVolumeUnits) 
 ```
 
 ## Properties

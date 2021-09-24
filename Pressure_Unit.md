@@ -56,12 +56,6 @@ case torr = "torr"
 
 ## Properties
 
-### `` `default` ``
-
-``` swift
-public static var `default`: Self = .psi
-```
-
 ### `symbol`
 
 ``` swift
@@ -70,8 +64,8 @@ public var symbol: String
 
 ## Methods
 
-### `` `for`(_:) ``
+### `defaultFor(units:)`
 
 ``` swift
-public static func `for`(_ units: PsychrometricEnvironment.Units) -> Self 
+public static func defaultFor(units: PsychrometricEnvironment.Units) -> Self 
 ```

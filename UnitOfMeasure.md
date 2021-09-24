@@ -3,9 +3,13 @@
 Represents the default contract for the unit of measures for this library.
 
 ``` swift
-public protocol UnitOfMeasure: UnitOfMeasureRepresentable, DefaultRepresentable 
+public protocol UnitOfMeasure 
 ```
 
-## Inheritance
+## Requirements
 
-[`DefaultRepresentable`](./DefaultRepresentable), [`UnitOfMeasureRepresentable`](./UnitOfMeasureRepresentable)
+### defaultFor(units:​)
+
+``` swift
+static func defaultFor(units: PsychrometricEnvironment.Units) -> Self
+```

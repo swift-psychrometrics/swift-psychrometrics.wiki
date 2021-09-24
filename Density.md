@@ -45,7 +45,7 @@ public typealias Units = DensityUnits
 Create a new `Density` with the given raw value.
 
 ``` swift
-public init(_ value: Double, units: DensityUnits = .default) 
+public init(_ value: Double, units: DensityUnits) 
 ```
 
 #### Parameters
