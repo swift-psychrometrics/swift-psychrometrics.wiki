@@ -64,6 +64,7 @@
 <details>
 <summary>Global Functions</summary>
 
+  - [XCTApproximatelyEqual(\_:\_:message:file:line:)](./XCTApproximatelyEqual\(____message_file_line_\))
   - [XCTApproximatelyEqual(\_:\_:tolerance:message:file:line:)](./XCTApproximatelyEqual\(____tolerance_message_file_line_\))
 
 </details>
