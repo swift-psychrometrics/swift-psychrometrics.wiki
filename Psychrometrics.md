@@ -43,16 +43,34 @@ public init?(
 
 ## Properties
 
+### `atmosphericPressure`
+
+``` swift
+public let atmosphericPressure: Pressure
+```
+
 ### `degreeOfSaturation`
 
 ``` swift
 public let degreeOfSaturation: Double
 ```
 
+### `density`
+
+``` swift
+public let density: DensityOf<MoistAir>
+```
+
 ### `dewPoint`
 
 ``` swift
 public let dewPoint: DewPoint
+```
+
+### `dryBulb`
+
+``` swift
+public let dryBulb: Temperature
 ```
 
 ### `enthalpy`
@@ -71,6 +89,12 @@ public let humidityRatio: HumidityRatio
 
 ``` swift
 public let relativeHumidity: RelativeHumidity
+```
+
+### `units`
+
+``` swift
+public let units: PsychrometricEnvironment.Units
 ```
 
 ### `vaporPressure`

@@ -3,25 +3,25 @@
 The units of measure for a `Density` type.
 
 ``` swift
-public enum DensityUnits: UnitOfMeasure 
+public enum DensityUnits: String, UnitOfMeasure 
 ```
 
 ## Inheritance
 
-[`UnitOfMeasure`](./UnitOfMeasure)
+`String`, [`UnitOfMeasure`](./UnitOfMeasure)
 
 ## Enumeration Cases
 
 ### `poundsPerCubicFoot`
 
 ``` swift
-case poundsPerCubicFoot
+case poundsPerCubicFoot = "lb/ft^3"
 ```
 
 ### `kilogramPerCubicMeter`
 
 ``` swift
-case kilogramPerCubicMeter
+case kilogramPerCubicMeter = "kg/m^3"
 ```
 
 ## Methods

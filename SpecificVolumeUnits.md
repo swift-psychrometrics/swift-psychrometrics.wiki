@@ -1,25 +1,25 @@
 # SpecificVolumeUnits
 
 ``` swift
-public enum SpecificVolumeUnits: UnitOfMeasure 
+public enum SpecificVolumeUnits: String, UnitOfMeasure 
 ```
 
 ## Inheritance
 
-[`UnitOfMeasure`](./UnitOfMeasure)
+`String`, [`UnitOfMeasure`](./UnitOfMeasure)
 
 ## Enumeration Cases
 
 ### `cubicFeetPerPound`
 
 ``` swift
-case cubicFeetPerPound
+case cubicFeetPerPound = "ft^3/lb"
 ```
 
 ### `cubicMeterPerKilogram`
 
 ``` swift
-case cubicMeterPerKilogram
+case cubicMeterPerKilogram = "m^3/kg"
 ```
 
 ## Methods

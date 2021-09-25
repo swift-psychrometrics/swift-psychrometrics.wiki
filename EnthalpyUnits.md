@@ -1,25 +1,25 @@
 # EnthalpyUnits
 
 ``` swift
-public enum EnthalpyUnits: UnitOfMeasure 
+public enum EnthalpyUnits: String, UnitOfMeasure 
 ```
 
 ## Inheritance
 
-[`UnitOfMeasure`](./UnitOfMeasure)
+`String`, [`UnitOfMeasure`](./UnitOfMeasure)
 
 ## Enumeration Cases
 
 ### `btuPerPound`
 
 ``` swift
-case btuPerPound
+case btuPerPound = "Btu/lb"
 ```
 
 ### `joulePerKilogram`
 
 ``` swift
-case joulePerKilogram
+case joulePerKilogram = "J/kg"
 ```
 
 ## Methods
