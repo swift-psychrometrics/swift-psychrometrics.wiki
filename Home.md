@@ -53,8 +53,7 @@
   - [SpecificVolume](./SpecificVolume):
     Represents the specific volume of air for the conditions.
   - [VaporPressureType](./VaporPressureType)
-  - [WetBulbType](./WetBulbType):
-    // Represents / calculates the wet-bulb temperature for the given temperature and relative humidity.
+  - [WetBulbType](./WetBulbType)
 
 # Protocols
 
